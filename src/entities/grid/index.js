@@ -1,6 +1,5 @@
 export {
   buildGridMarkup,
-  buildIllustrationGuidesMarkup,
   buildKeylinesSvgMarkup,
 } from "./model/keylinesBuilder.js";
 export {

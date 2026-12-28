@@ -1,0 +1,44 @@
+@layer components {
+  /* --- Shared Text Input Surface & Inline Filename Primitives --- */
+  .ui-field-surface {
+    background: var(--surface-canvas);
+    border: var(--divider-w) solid transparent;
+    border-radius: var(--radius-base);
+    transition:
+      background-color var(--tr-fast),
+      border-color var(--tr-fast);
+  }
+
+  .ui-field-surface:hover {
+    background: var(--surface-ctrl);
+  }
+
+  .ui-field-surface:focus-visible,
+  .ui-field-surface:focus-within {
+    outline: none;
+    background: var(--surface-card);
+    border-color: var(--border-focus);
+  }
+
+  .ui-field-surface.is-invalid {
+    border-color: var(--status-danger);
+  }
+
+  .ui-inline-input {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--ink-primary);
+    outline: none;
+    background: transparent;
+    border: none;
+  }
+
+  .ui-ext-suffix {
+    user-select: none;
+  }
+}

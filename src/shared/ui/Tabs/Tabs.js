@@ -1,17 +1,10 @@
+import { syncActiveToggleButtons } from "../../lib/index.js";
+
 /**
  * Reusable Folder Tabs controller & state synchronizer
  */
-
-export function syncTabs(tabButtons, activeValue, attrName = "aria-selected") {
-  tabButtons.forEach(({ el, value }) => {
-    if (!el) {
-      return;
-    }
-    const isActive = value === activeValue;
-    el.classList.toggle("is-active", isActive);
-    el.setAttribute(attrName, isActive ? "true" : "false");
-  });
-}
+export const syncTabs = (tabButtons, activeValue, attrName = "aria-selected") =>
+  syncActiveToggleButtons(tabButtons, activeValue, attrName);
 
 export function initTabs(containerEl, { tabs, activeTab, onChange }) {
   let currentTab = activeTab;

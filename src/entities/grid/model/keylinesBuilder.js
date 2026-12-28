@@ -5,6 +5,32 @@ import { CONTRAST_COLORS, STROKE_HIERARCHY } from "./presets.js";
  * Pure SVG markup builders for keylines, spot-illustration guides, and pixel grid.
  */
 
+const buildAspectRectMarkup = (
+  W,
+  H,
+  liveW,
+  liveH,
+  targetRatio,
+  radius,
+  strokeColor,
+  strokeWidth
+) => {
+  let rectW =
+    liveW / liveH >= targetRatio ? Math.round(liveH * targetRatio) : liveW;
+  let rectH =
+    liveW / liveH >= targetRatio ? liveH : Math.round(liveW / targetRatio);
+  if ((W - rectW) % 2 !== 0) {
+    rectW = Math.max(1, rectW - 1);
+  }
+  if ((H - rectH) % 2 !== 0) {
+    rectH = Math.max(1, rectH - 1);
+  }
+  const rectX = (W - rectW) / 2;
+  const rectY = (H - rectH) / 2;
+  const rad = Math.min(radius, rectW / 2, rectH / 2);
+  return `<rect x="${rectX}" y="${rectY}" width="${rectW}" height="${rectH}" rx="${rad}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" vector-effect="non-scaling-stroke" class="crisp-stroke" />`;
+};
+
 export function buildKeylinesSvgMarkup(state) {
   const W = state.width;
   const H = state.height;
@@ -95,68 +121,32 @@ export function buildKeylinesSvgMarkup(state) {
   }
 
   if (state.showRectH) {
-    const targetRatio = 4 / 3;
-    let rectW =
-      liveW / liveH >= targetRatio ? Math.round(liveH * targetRatio) : liveW;
-    let rectH =
-      liveW / liveH >= targetRatio ? liveH : Math.round(liveW / targetRatio);
-    if ((W - rectW) % 2 !== 0) {
-      rectW = Math.max(1, rectW - 1);
-    }
-    if ((H - rectH) % 2 !== 0) {
-      rectH = Math.max(1, rectH - 1);
-    }
-    const rectX = (W - rectW) / 2;
-    const rectY = (H - rectH) / 2;
-    const rad = Math.min(state.radius, rectH / 2, rectW / 2);
-    keylinesMarkup += `<rect x="${rectX}" y="${rectY}" width="${rectW}" height="${rectH}" rx="${rad}" fill="none" stroke="${c.rectH}" stroke-width="${h.rectangles}" vector-effect="non-scaling-stroke" class="crisp-stroke" />`;
+    keylinesMarkup += buildAspectRectMarkup(
+      W,
+      H,
+      liveW,
+      liveH,
+      4 / 3,
+      state.radius,
+      c.rectH,
+      h.rectangles
+    );
   }
 
   if (state.showRectV) {
-    const targetRatio = 3 / 4;
-    let rectW =
-      liveW / liveH >= targetRatio ? Math.round(liveH * targetRatio) : liveW;
-    let rectH =
-      liveW / liveH >= targetRatio ? liveH : Math.round(liveW / targetRatio);
-    if ((W - rectW) % 2 !== 0) {
-      rectW = Math.max(1, rectW - 1);
-    }
-    if ((H - rectH) % 2 !== 0) {
-      rectH = Math.max(1, rectH - 1);
-    }
-    const rectX = (W - rectW) / 2;
-    const rectY = (H - rectH) / 2;
-    const rad = Math.min(state.radius, rectW / 2, rectH / 2);
-    keylinesMarkup += `<rect x="${rectX}" y="${rectY}" width="${rectW}" height="${rectH}" rx="${rad}" fill="none" stroke="${c.rectV}" stroke-width="${h.rectangles}" vector-effect="non-scaling-stroke" class="crisp-stroke" />`;
+    keylinesMarkup += buildAspectRectMarkup(
+      W,
+      H,
+      liveW,
+      liveH,
+      3 / 4,
+      state.radius,
+      c.rectV,
+      h.rectangles
+    );
   }
 
   return keylinesMarkup;
-}
-
-export function buildIllustrationGuidesMarkup(state) {
-  if (!state.showIllustrationSpecial) {
-    return "";
-  }
-  const W = state.width;
-  const H = state.height;
-  const P = state.padding;
-  const c = CONTRAST_COLORS[state.theme] || CONTRAST_COLORS.light;
-  const h = STROKE_HIERARCHY.illustration;
-
-  let markup = "";
-  const shelfY = Math.round(H - P - H * 0.14);
-  markup += `
-    <line x1="${P}" y1="${shelfY}" x2="${W - P}" y2="${shelfY}" stroke="${c.illustration}" stroke-width="${h}" stroke-dasharray="3 2" vector-effect="non-scaling-stroke" class="crisp-stroke" />
-  `;
-
-  const badgeR = Math.max(3, Math.round(Math.min(W, H) * 0.22));
-  const badgeCx = W - P - badgeR / 2;
-  const badgeCy = H - P - badgeR / 2;
-  markup += `
-    <circle cx="${badgeCx}" cy="${badgeCy}" r="${badgeR}" fill="none" stroke="${c.illustration}" stroke-width="${h}" stroke-dasharray="2 2" vector-effect="non-scaling-stroke" class="crisp-stroke" />
-  `;
-
-  return markup;
 }
 
 export function buildGridMarkup(state) {

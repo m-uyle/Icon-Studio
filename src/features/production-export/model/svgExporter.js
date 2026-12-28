@@ -1,5 +1,4 @@
 import {
-  buildIllustrationGuidesMarkup,
   buildKeylinesSvgMarkup,
   CONTRAST_COLORS,
 } from "../../../entities/grid/index.js";
@@ -25,10 +24,8 @@ export function generateExportSvg(state, iconOverride) {
 
   if (target === "guides" || target === "composite") {
     const keylines = buildKeylinesSvgMarkup(state).trim();
-    const illustr = buildIllustrationGuidesMarkup(state).trim();
-    const combinedGuides = [keylines, illustr].filter(Boolean).join("\n    ");
-    if (combinedGuides) {
-      guidesContent = `\n  <g id="_guides" opacity="0.85">\n    ${combinedGuides}\n  </g>`;
+    if (keylines) {
+      guidesContent = `\n  <g id="_guides" opacity="0.85">\n    ${keylines}\n  </g>`;
     }
   }
 

@@ -22,7 +22,16 @@ export const workspaceHeaderTemplate = `
                 role="tab"
                 type="button"
               >
-                <span>Matrix</span>
+                <span>Test</span>
+              </button>
+              <button
+                aria-selected="false"
+                class="ui-tabs__btn"
+                id="viewTabRename"
+                role="tab"
+                type="button"
+              >
+                <span>Rename</span>
               </button>
             </div>
           </div>

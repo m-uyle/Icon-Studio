@@ -35,7 +35,7 @@
 
   .ui-dropdown.is-open .ui-dropdown__trigger {
     outline: 0.125rem solid var(--border-focus);
-    outline-offset: 0.125rem;
+    outline-offset: 0;
     background: var(--surface-ctrl-hover);
   }
 

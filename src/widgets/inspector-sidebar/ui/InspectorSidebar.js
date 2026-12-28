@@ -1,11 +1,12 @@
 import { CORE_QA_KEYS, QA_KEYS } from "../../../entities/grid/index.js";
+import { initRenameRulesPanel } from "../../../features/batch-rename/index.js";
 import { initGeometryControls } from "../../../features/geometry-controls/index.js";
 import { initGuideLayersPanel } from "../../../features/guide-layers/index.js";
 import { initQaInspectionPanel } from "../../../features/qa-inspection/index.js";
 import { syncTabs } from "../../../shared/ui/index.js";
 
 /**
- * Right Panel Widget: Grid & Guides Tab + Inspection QA Tab.
+ * Right Panel Widget: Grid & Guides Tab, Inspection QA Tab, and Batch Rename Rules pane.
  */
 export function initInspectorSidebar(
   rootEl,
@@ -16,16 +17,20 @@ export function initInspectorSidebar(
     onLayerChange,
     onTabChange,
     onQaMetricsReady,
+    onRenameRulesChange,
+    onRenameFixDuplicates,
     showToast,
   }
 ) {
   const ac = new AbortController();
   const { signal } = ac;
 
+  const tabsBar = rootEl.querySelector(".inspector-sidebar__tabs-bar");
   const tabBtnGrid = rootEl.querySelector("#tabBtnGrid");
   const tabBtnInspection = rootEl.querySelector("#tabBtnInspection");
   const tabPaneGrid = rootEl.querySelector("#tabPaneGrid");
   const tabPaneInspection = rootEl.querySelector("#tabPaneInspection");
+  const tabPaneRename = rootEl.querySelector("#tabPaneRename");
   const tabInspectionDot = rootEl.querySelector("#tabInspectionDot");
 
   const tabButtons = [
@@ -53,6 +58,11 @@ export function initInspectorSidebar(
     onQaToggleChange: onLayerChange,
     onMetricsReady: onQaMetricsReady,
     tabDotEl: tabInspectionDot,
+  });
+
+  const renameRules = initRenameRulesPanel(tabPaneRename, {
+    onChange: onRenameRulesChange,
+    onFixDuplicates: onRenameFixDuplicates,
   });
 
   function switchTab(tabName) {
@@ -97,18 +107,39 @@ export function initInspectorSidebar(
     qa.syncToggles();
   }
 
+  function setRenameMode(isRename) {
+    const state = getState();
+    rootEl.classList.toggle("is-rename-mode", isRename);
+    tabsBar?.classList.toggle("is-hidden", isRename);
+    tabPaneRename?.classList.toggle("is-hidden", !isRename);
+    if (isRename) {
+      tabPaneGrid?.classList.add("is-hidden");
+      tabPaneInspection?.classList.add("is-hidden");
+    } else {
+      tabPaneGrid?.classList.toggle("is-hidden", state.activeTab !== "grid");
+      tabPaneInspection?.classList.toggle(
+        "is-hidden",
+        state.activeTab === "grid"
+      );
+    }
+  }
+
   function destroy() {
     ac.abort();
     geometry.destroy();
     guides.destroy();
     qa.destroy();
+    renameRules.destroy();
   }
 
   return {
     switchTab,
     syncAll,
+    setRenameMode,
     setPresetValue: geometry.setPresetValue,
     updateQaHealthStrip: qa.updateHealthStrip,
+    resetRenameRules: renameRules.resetRules,
+    syncRenameStatus: renameRules.syncStatus,
     destroy,
   };
 }

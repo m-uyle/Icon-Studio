@@ -7,4 +7,11 @@
     fill: none;
     stroke: currentcolor;
   }
+
+  .ui-icon-xs {
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--space-3);
+    height: var(--space-3);
+  }
 }

@@ -1,6 +1,5 @@
 import {
   buildGridMarkup,
-  buildIllustrationGuidesMarkup,
   buildKeylinesSvgMarkup,
   buildQaOverlayMarkup,
   CONTRAST_COLORS,
@@ -212,7 +211,6 @@ export function initCanvasViewport(
     const displayIcons = getSelectedIconsForDisplay(state);
     const isMultiCompare = displayIcons.length >= 2;
     const keylines = buildKeylinesSvgMarkup(state);
-    const illustr = buildIllustrationGuidesMarkup(state);
     const grid = buildGridMarkup(state);
     const targetColor =
       state.artColorMode === "contrast" ? c.artContrast : c.artDefault;
@@ -257,7 +255,6 @@ export function initCanvasViewport(
               <svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" class="master-svg crisp-stroke" xmlns="http://www.w3.org/2000/svg">
                 <g class="layer-grid">${grid}</g>
                 <g class="layer-keylines">${keylines}</g>
-                <g class="layer-illustration">${illustr}</g>
                 <g class="layer-artwork">
                   <g class="${blendClass}"${tfAttr}>${processedSvg}</g>
                 </g>
@@ -284,7 +281,6 @@ export function initCanvasViewport(
           <svg id="masterSvg" class="master-svg crisp-stroke" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
             <g id="layerGrid"></g>
             <g id="layerKeylines"></g>
-            <g id="layerIllustrationGuides"></g>
             <g id="layerArtwork"></g>
             <g id="layerQaOverlay"></g>
           </svg>
@@ -294,9 +290,6 @@ export function initCanvasViewport(
 
       const curLayerGrid = stageContainer.querySelector("#layerGrid");
       const curLayerKeylines = stageContainer.querySelector("#layerKeylines");
-      const curLayerIllustr = stageContainer.querySelector(
-        "#layerIllustrationGuides"
-      );
       const curLayerArtwork = stageContainer.querySelector("#layerArtwork");
       const curLayerQa = stageContainer.querySelector("#layerQaOverlay");
 
@@ -305,9 +298,6 @@ export function initCanvasViewport(
       }
       if (curLayerKeylines) {
         curLayerKeylines.innerHTML = keylines;
-      }
-      if (curLayerIllustr) {
-        curLayerIllustr.innerHTML = illustr;
       }
 
       const curIcon = state.batchQueue[state.batchIndex];

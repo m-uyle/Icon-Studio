@@ -22,6 +22,10 @@ import {
   matrixDashboardTemplate,
 } from "../../../widgets/matrix-dashboard/index.js";
 import {
+  initRenameDashboard,
+  renameDashboardTemplate,
+} from "../../../widgets/rename-dashboard/index.js";
+import {
   initWorkspaceHeader,
   workspaceHeaderTemplate,
 } from "../../../widgets/workspace-header/index.js";
@@ -48,6 +52,7 @@ export function mountStudioPage(
           ${workspaceHeaderTemplate}
           ${canvasViewportTemplate}
           ${matrixDashboardTemplate}
+          ${renameDashboardTemplate}
         </main>
         ${inspectorSidebarTemplate}
       </div>
@@ -64,19 +69,23 @@ export function mountStudioPage(
 
   const viewportArea = rootEl.querySelector("#viewportArea");
   const matrixArea = rootEl.querySelector("#matrixArea");
+  const renameArea = rootEl.querySelector("#renameArea");
 
   let assetsSidebar;
   let workspaceHeader;
   let canvasViewport;
   let matrixDashboard;
+  let renameDashboard;
   let inspectorSidebar;
-  let preMatrixTab = null;
+  let preViewTab = null;
 
   function renderActiveWorkspace() {
     const state = getState();
     inspectorSidebar.updateQaHealthStrip();
     if (state.workspaceView === "matrix") {
       matrixDashboard.render();
+    } else if (state.workspaceView === "rename") {
+      renameDashboard.render();
     } else {
       canvasViewport.render();
     }
@@ -84,28 +93,47 @@ export function mountStudioPage(
 
   function syncWorkspaceViewUI(viewMode) {
     const isCanvas = viewMode === "canvas";
+    const isMatrix = viewMode === "matrix";
+    const isRename = viewMode === "rename";
     viewportArea?.classList.toggle("is-hidden", !isCanvas);
-    matrixArea?.classList.toggle("is-hidden", isCanvas);
+    matrixArea?.classList.toggle("is-hidden", !isMatrix);
+    renameArea?.classList.toggle("is-hidden", !isRename);
     const inspEl = rootEl.querySelector("#inspectorSidebar");
-    inspEl?.classList.toggle("is-matrix-mode", !isCanvas);
+    inspEl?.classList.toggle("is-matrix-mode", isMatrix);
+    inspectorSidebar?.setRenameMode(isRename);
     workspaceHeader?.sync();
   }
 
   function setWorkspaceView(viewMode) {
     const state = getState();
     const prevView = state.workspaceView;
-    const isCanvas = viewMode === "canvas";
-    if (!isCanvas && prevView === "canvas") {
-      preMatrixTab = state.activeTab;
-      if (state.activeTab !== "inspection") {
-        inspectorSidebar.switchTab("inspection");
-      }
-    } else if (isCanvas && prevView === "matrix" && preMatrixTab) {
-      if (state.activeTab !== preMatrixTab) {
-        inspectorSidebar.switchTab(preMatrixTab);
-      }
-      preMatrixTab = null;
+    if (prevView === viewMode) {
+      return;
     }
+
+    if (prevView === "rename") {
+      renameDashboard.leaveSession();
+      inspectorSidebar.resetRenameRules();
+    }
+
+    if (prevView === "canvas" && viewMode !== "canvas") {
+      preViewTab = state.activeTab;
+    }
+
+    if (viewMode === "matrix" && state.activeTab !== "inspection") {
+      inspectorSidebar.switchTab("inspection");
+    } else if (viewMode === "canvas" && preViewTab) {
+      if (state.activeTab !== preViewTab) {
+        inspectorSidebar.switchTab(preViewTab);
+      }
+      preViewTab = null;
+    }
+
+    if (viewMode === "rename") {
+      inspectorSidebar.resetRenameRules();
+      renameDashboard.enterSession();
+    }
+
     if (setState) {
       setState({ workspaceView: viewMode });
     } else {
@@ -173,6 +201,22 @@ export function mountStudioPage(
     onLoadSamples: handleLoadSampleIcons,
   });
 
+  renameDashboard = initRenameDashboard(renameArea, {
+    getState,
+    onNamesChanged: () => {
+      assetsSidebar?.syncBatchUI();
+    },
+    onStatusChanged: (status) => {
+      inspectorSidebar?.syncRenameStatus(status);
+    },
+    onLoadSamples: handleLoadSampleIcons,
+    onReset: () => {
+      inspectorSidebar.resetRenameRules();
+      renameDashboard.resetAll();
+    },
+    showToast: toast.show,
+  });
+
   workspaceHeader = initWorkspaceHeader(
     rootEl.querySelector("#workspaceHeader"),
     {
@@ -209,6 +253,12 @@ export function mountStudioPage(
           canvasViewport.refreshQaOverlaysOnly();
         }
       },
+      onRenameRulesChange: (rules) => {
+        renameDashboard.applyRules(rules);
+      },
+      onRenameFixDuplicates: () => {
+        renameDashboard.fixDuplicates();
+      },
       showToast: toast.show,
     }
   );
@@ -233,6 +283,9 @@ export function mountStudioPage(
       }
       renderActiveWorkspace();
     },
+    onItemRenamed: (itemId, nextFilename) => {
+      renameDashboard?.syncExternalRename(itemId, nextFilename);
+    },
     showToast: toast.show,
   });
 
@@ -255,7 +308,11 @@ export function mountStudioPage(
           )
         );
 
-      if (e.key === "Escape" && state.workspaceView === "matrix") {
+      if (
+        e.key === "Escape" &&
+        !isInteractive &&
+        (state.workspaceView === "matrix" || state.workspaceView === "rename")
+      ) {
         e.preventDefault();
         setWorkspaceView("canvas");
         return;
@@ -418,6 +475,7 @@ export function mountStudioPage(
     workspaceHeader.destroy();
     canvasViewport.destroy();
     matrixDashboard.destroy();
+    renameDashboard.destroy();
     inspectorSidebar.destroy();
     assetsSidebar.destroy();
     toast.destroy();

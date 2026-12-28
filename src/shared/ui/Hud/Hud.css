@@ -13,23 +13,14 @@
   }
 
   .inspect-btn {
-    display: inline-flex;
     flex: 0 0 auto;
     gap: var(--space-1);
-    align-items: center;
-    justify-content: center;
     height: var(--ctrl-h-sm);
-    padding: 0 var(--space-3);
     font-size: var(--fs-sm);
     font-weight: var(--fw-regular);
     line-height: 1;
     color: var(--ink-secondary);
     background: transparent;
-    border-radius: var(--radius-full);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .inspect-btn:hover:not(:disabled) {

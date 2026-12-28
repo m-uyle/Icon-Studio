@@ -29,7 +29,7 @@
 
     /* Level 2: Semantic Dividers & Tracks */
     --border-divider: var(--p-light-888);
-    --border-focus: var(--p-light-195);
+    --border-focus: var(--p-light-550);
     --scrollbar-thumb: var(--p-light-770);
     --scrollbar-thumb-hover: var(--p-light-550);
 
@@ -65,8 +65,7 @@
     --guide-thirds: var(--p-orange-light);
     --guide-axes: var(--p-cyan-light);
     --guide-diagonals: var(--p-slate-light);
-    --guide-pixel: var(--p-light-855);
-    --guide-illustration: var(--p-fuchsia-light);
+    --guide-pixel: var(--p-light-550);
     --qa-subpixel: var(--p-red-light);
     --qa-optical-bounds: var(--p-purple-light);
     --qa-optical-center: var(--p-cyan-light);
@@ -103,7 +102,7 @@
 
     /* Level 2: Semantic Dividers & Tracks (Dark) */
     --border-divider: var(--p-dark-274);
-    --border-focus: var(--p-dark-948);
+    --border-focus: var(--p-dark-560);
     --scrollbar-thumb: var(--p-dark-335);
     --scrollbar-thumb-hover: var(--p-dark-560);
 
@@ -139,8 +138,7 @@
     --guide-thirds: var(--p-orange-dark);
     --guide-axes: var(--p-cyan-dark);
     --guide-diagonals: var(--p-slate-dark);
-    --guide-pixel: var(--p-grid-dark);
-    --guide-illustration: var(--p-fuchsia-dark);
+    --guide-pixel: var(--p-dark-560);
     --qa-subpixel: var(--p-red-dark);
     --qa-optical-bounds: var(--p-purple-dark);
     --qa-optical-center: var(--p-cyan-dark);

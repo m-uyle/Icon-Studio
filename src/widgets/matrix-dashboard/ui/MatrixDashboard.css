@@ -1,13 +1,4 @@
 @layer widgets {
-  .matrix-area {
-    flex: 1 1 0;
-    width: 100%;
-    min-height: 0;
-    padding: var(--space-5);
-    overflow-y: auto;
-    background: var(--surface-canvas);
-  }
-
   .matrix-container {
     display: flex;
     flex-direction: column;
@@ -17,27 +8,15 @@
   }
 
   .matrix-empty-prompt {
-    display: inline-flex;
-    gap: var(--space-2);
+    display: flex;
     align-items: center;
-    max-width: fit-content;
-    padding: var(--space-2) var(--space-3);
-    margin: 0 auto var(--space-4);
-    font-size: var(--fs-sm);
-    color: var(--ink-secondary);
-    background: var(--surface-hud);
-    border: var(--divider-w) solid var(--border-divider);
-    border-radius: var(--radius-full);
-    box-shadow: var(--shadow-surface);
-    backdrop-filter: blur(var(--space-3));
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
   }
 
   .matrix-empty-prompt.is-hidden {
     display: none;
-  }
-
-  .matrix-empty-prompt__sep {
-    color: var(--ink-faint);
   }
 
   .matrix-svg-preview {
@@ -64,10 +43,7 @@
   }
 
   .matrix-card__header {
-    display: flex;
     gap: var(--space-3);
-    align-items: center;
-    justify-content: space-between;
   }
 
   .matrix-card__title {
@@ -83,20 +59,11 @@
   }
 
   .matrix-blur-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     height: var(--ctrl-h-md);
-    padding: 0 var(--space-3);
     font-size: var(--fs-xs);
     font-weight: var(--fw-medium);
     color: var(--ink-secondary);
     background: var(--surface-ctrl);
-    border-radius: var(--radius-full);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .matrix-blur-btn:hover {
@@ -243,10 +210,6 @@
   }
 
   .matrix-loupe-card__head {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    justify-content: space-between;
     width: 100%;
   }
 

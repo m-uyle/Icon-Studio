@@ -1,0 +1,182 @@
+@layer components {
+  /* --- Shared Layout & Tonal Primitives (ordered first in @layer components) --- */
+  .ui-row-between {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ui-row-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .ui-lead {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--space-2);
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ui-meta-label {
+    flex-shrink: 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-faint);
+    pointer-events: none;
+  }
+
+  .ui-body-muted {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .ui-scrubber-surface {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--ctrl-h-md);
+    touch-action: none;
+    cursor: ew-resize;
+    background: var(--surface-ctrl);
+    border-radius: var(--radius-base);
+    transition: background-color var(--tr-fast);
+  }
+
+  .ui-interactive-tonal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-full);
+    transition:
+      background-color var(--tr-fast),
+      color var(--tr-fast),
+      transform var(--tr-fast);
+  }
+
+  .ui-segment-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--fw-regular);
+    color: var(--ink-secondary);
+    border-radius: max(0px, calc(var(--radius-base) - var(--segmented-pad)));
+    transition:
+      background-color var(--tr-fast),
+      color var(--tr-fast),
+      transform var(--tr-fast);
+  }
+
+  /* --- Shared Drag-and-Drop Reorder Marker, Lift & Handle --- */
+  [data-drop="true"]::after {
+    position: fixed;
+    inset-block-start: var(--drop-y, 0);
+    inset-inline-start: var(--drop-x, 0);
+    z-index: var(--z-hud);
+    width: var(--drop-w, 0);
+    height: var(--drop-h, 0.125rem);
+    pointer-events: none;
+    content: "";
+    background: var(--border-focus);
+    border-radius: var(--radius-full);
+    transform: translateY(-50%);
+  }
+
+  .is-queue-dragging,
+  .is-queue-dragging * {
+    cursor: grabbing;
+  }
+
+  .is-queue-dragging .ui-tooltip {
+    opacity: 0;
+  }
+
+  .ui-reorder-item.is-dragging {
+    position: relative;
+    z-index: var(--z-control);
+    pointer-events: none;
+    background: var(--surface-card);
+    box-shadow: var(--shadow-floating);
+    opacity: 0.94;
+    translate: 0 var(--drag-y, 0);
+  }
+
+  .ui-reorder-handle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-4);
+    height: var(--space-5);
+    padding: 0;
+    color: var(--ink-faint);
+    touch-action: none;
+    cursor: grab;
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-user-select: none;
+    user-select: none;
+    border-radius: max(0px, calc(var(--radius-base) - var(--segmented-pad)));
+    opacity: 0.45;
+    transition:
+      opacity var(--tr-fast),
+      color var(--tr-fast),
+      background-color var(--tr-fast);
+  }
+
+  .ui-reorder-item:hover .ui-reorder-handle,
+  .ui-reorder-handle:focus-visible {
+    color: var(--ink-secondary);
+    background: var(--surface-ctrl-hover);
+    opacity: 1;
+  }
+
+  .ui-reorder-handle:active {
+    cursor: grabbing;
+  }
+
+  .ui-reorder-handle svg {
+    pointer-events: none;
+  }
+
+  .ui-reorder-item:has(.ui-reorder-handle:focus-visible) {
+    outline: 0.125rem solid var(--border-focus);
+    outline-offset: -0.125rem;
+  }
+
+  .ui-danger-icon-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--ctrl-h-sm);
+    height: var(--ctrl-h-sm);
+    color: var(--status-danger);
+    border-radius: var(--radius-full);
+    transition:
+      background-color var(--tr-fast),
+      color var(--tr-fast),
+      opacity var(--tr-fast);
+  }
+
+  .ui-danger-icon-btn:hover:not(:disabled) {
+    color: var(--status-danger-hover);
+    background: var(--status-danger-bg);
+  }
+
+  .ui-danger-icon-btn:active:not(:disabled) {
+    color: var(--status-danger-hover);
+    background: var(--status-danger-bg);
+    transform: scale(0.92);
+  }
+
+  .ui-danger-icon-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
+  }
+}

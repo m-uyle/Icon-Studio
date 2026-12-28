@@ -50,8 +50,6 @@
     --p-red-dark: var(--p-rose-dark);
     --p-purple-light: oklch(54% 0.2 302deg);
     --p-purple-dark: oklch(74% 0.15 302deg);
-    --p-fuchsia-light: oklch(60% 0.22 328deg);
-    --p-fuchsia-dark: oklch(75% 0.17 338deg);
     --p-cyan-light: oklch(57% 0.13 215deg);
     --p-cyan-dark: oklch(78% 0.12 208deg);
     --p-slate-light: oklch(52% 0.03 255deg);

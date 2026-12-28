@@ -16,7 +16,6 @@ export const canvasViewportTemplate = `
                 >
                   <g id="layerGrid"></g>
                   <g id="layerKeylines"></g>
-                  <g id="layerIllustrationGuides"></g>
                   <g id="layerArtwork"></g>
                   <g id="layerQaOverlay"></g>
                 </svg>
@@ -35,7 +34,7 @@ export const canvasViewportTemplate = `
           <div class="floating-hud-pill viewport-hud-left">
             <button
               aria-pressed="true"
-              class="inspect-btn active"
+              class="ui-interactive-tonal inspect-btn active"
               data-tooltip="Show or hide artboard card"
               id="btnSurfaceMode"
               type="button"
@@ -44,7 +43,7 @@ export const canvasViewportTemplate = `
             </button>
             <button
               aria-pressed="false"
-              class="inspect-btn is-hidden"
+              class="ui-interactive-tonal inspect-btn is-hidden"
               data-tooltip="Make icon semi-transparent over grid"
               id="btnDiffMode"
               type="button"
@@ -59,7 +58,7 @@ export const canvasViewportTemplate = `
             >
               <button
                 aria-checked="true"
-                class="ui-segmented__btn ui-segmented__btn--xs is-active"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs is-active"
                 data-tooltip="Theme monochrome"
                 id="btnColorMono"
                 role="radio"
@@ -69,7 +68,7 @@ export const canvasViewportTemplate = `
               </button>
               <button
                 aria-checked="false"
-                class="ui-segmented__btn ui-segmented__btn--xs"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
                 data-tooltip="High-contrast tint over grid"
                 id="btnColorContrast"
                 role="radio"
@@ -79,7 +78,7 @@ export const canvasViewportTemplate = `
               </button>
               <button
                 aria-checked="false"
-                class="ui-segmented__btn ui-segmented__btn--xs"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
                 data-tooltip="Original SVG colors"
                 id="btnColorOriginal"
                 role="radio"

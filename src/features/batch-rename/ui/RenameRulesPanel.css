@@ -1,0 +1,104 @@
+@layer components {
+  .rename-apply-btn {
+    width: 100%;
+  }
+
+  .rename-rules__block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .rename-rules__field {
+    --rename-label-col: 2.5rem;
+
+    display: grid;
+    grid-template-columns: var(--rename-label-col) minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .rename-rules__field-label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
+    color: var(--ink-secondary);
+    white-space: nowrap;
+  }
+
+  .rename-rules__two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .rename-rules__two-col .rename-rules__field {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .rename-rules__three-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .rename-rules__num-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .rename-counter-scrubber .scrubber-display {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .rename-rules__checks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .rename-input {
+    width: 100%;
+    min-width: 0;
+    height: var(--ctrl-h-md);
+    padding: 0 var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--ink-primary);
+  }
+
+  .rename-input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .rename-rules__error {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--status-danger);
+  }
+
+  .rename-case-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .rename-case-grid .ui-segmented__btn {
+    padding: 0 var(--space-1);
+    font-size: var(--fs-xs);
+  }
+
+  .rename-flag-chip.is-active {
+    color: var(--ink-on-active);
+    background: var(--surface-ctrl-active);
+  }
+
+  .rename-rules__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+}

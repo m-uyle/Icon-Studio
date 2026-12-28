@@ -1,18 +1,10 @@
-/**
- * Reusable SegmentedControl state synchronizer (eliminates duplicated className toggles across widgets).
- */
+import { syncActiveToggleButtons } from "../../lib/index.js";
 
-export function syncSegmentedButtons(
+/**
+ * Reusable SegmentedControl state synchronizer.
+ */
+export const syncSegmentedButtons = (
   buttons,
   activeValue,
   attrName = "aria-checked"
-) {
-  buttons.forEach(({ el, value }) => {
-    if (!el) {
-      return;
-    }
-    const isActive = value === activeValue;
-    el.classList.toggle("is-active", isActive);
-    el.setAttribute(attrName, isActive ? "true" : "false");
-  });
-}
+) => syncActiveToggleButtons(buttons, activeValue, attrName);

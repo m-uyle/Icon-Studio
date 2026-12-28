@@ -16,7 +16,6 @@ export const CONTRAST_COLORS = {
     axes: "#0891B2",
     diagonals: "#64748B",
     pixel: "#CBD5E1",
-    illustration: "#D946EF",
     artDefault: "#18181B",
     artContrast: "#FF0055",
     halo: "#FFFFFF",
@@ -34,7 +33,6 @@ export const CONTRAST_COLORS = {
     axes: "#22D3EE",
     diagonals: "#94A3B8",
     pixel: "#2E3039",
-    illustration: "#F472B6",
     artDefault: "#F4F4F5",
     artContrast: "#00FF66",
     halo: "#09090B",
@@ -50,7 +48,6 @@ export const STROKE_HIERARCHY = {
   rays: 0.9,
   diagonals: 1.0,
   pixelGrid: 1.0,
-  illustration: 1.2,
 };
 
 export const PRESETS = {
@@ -139,7 +136,6 @@ export const GUIDE_KEYS = [
   "showThirds",
   "showDiagonals",
   "showPixelGrid",
-  "showIllustrationSpecial",
 ];
 
 export const CORE_GUIDE_KEYS = [

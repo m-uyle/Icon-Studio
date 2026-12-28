@@ -66,30 +66,6 @@
     color: var(--ink-secondary);
   }
 
-  .assets-clear-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--ctrl-h-sm);
-    height: var(--ctrl-h-sm);
-    color: var(--status-danger);
-    border-radius: var(--radius-full);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast);
-  }
-
-  .assets-clear-btn:hover {
-    color: var(--status-danger-hover);
-    background: var(--status-danger-bg);
-  }
-
-  .assets-clear-btn:active {
-    color: var(--status-danger-hover);
-    background: var(--status-danger-bg);
-    transform: scale(0.92);
-  }
-
   .assets-clear-icon {
     width: 0.875rem;
     height: 0.875rem;
@@ -235,11 +211,25 @@
   }
 
   .batch-items-list {
+    position: relative;
     display: flex;
     flex: 1 1 0;
     flex-direction: column;
     gap: var(--space-1);
     overflow-y: auto;
+  }
+
+  .batch-item__name {
+    cursor: text;
+  }
+
+  .batch-item.is-renaming {
+    background: var(--surface-card);
+    box-shadow: inset 0 0 0 var(--divider-w) var(--border-focus);
+  }
+
+  .batch-item__rename-wrap {
+    height: 100%;
   }
 
   .batch-item {
@@ -275,25 +265,6 @@
 
   .batch-item.is-active .chk-compare-icon:not(:checked):hover {
     background-color: var(--surface-canvas);
-  }
-
-  .batch-item__lead {
-    display: flex;
-    flex: 1 1 0;
-    gap: var(--space-2);
-    align-items: center;
-    min-width: 0;
-  }
-
-  .batch-item__num {
-    flex-shrink: 0;
-    font-size: var(--fs-xs);
-    color: var(--ink-faint);
-    pointer-events: none;
-  }
-
-  .batch-item__name {
-    pointer-events: none;
   }
 
   .batch-item__remove {

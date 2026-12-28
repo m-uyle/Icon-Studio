@@ -23,13 +23,6 @@
       transform var(--tr-fast);
   }
 
-  .layer-toggle__lead {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    min-width: 0;
-  }
-
   .layer-toggle.active {
     color: var(--ink-primary);
     background-color: var(--surface-ctrl-hover);

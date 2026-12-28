@@ -58,7 +58,7 @@ export const inspectorSidebarTemplate = `
                       aria-valuemax="1024"
                       aria-valuemin="8"
                       aria-valuenow="24"
-                      class="dim-scrubber"
+                      class="ui-scrubber-surface dim-scrubber"
                       data-dim="width"
                       role="slider"
                       tabindex="0"
@@ -127,7 +127,7 @@ export const inspectorSidebarTemplate = `
                       aria-valuemax="1024"
                       aria-valuemin="8"
                       aria-valuenow="24"
-                      class="dim-scrubber"
+                      class="ui-scrubber-surface dim-scrubber"
                       data-dim="height"
                       role="slider"
                       tabindex="0"
@@ -157,23 +157,23 @@ export const inspectorSidebarTemplate = `
                     class="geometry-segment-inline"
                     role="group"
                   >
-                    <button class="btn-quick-size" data-size="16" type="button">
+                    <button class="ui-segment-item btn-quick-size" data-size="16" type="button">
                       16
                     </button>
                     <button
-                      class="btn-quick-size geometry-active"
+                      class="ui-segment-item btn-quick-size geometry-active"
                       data-size="24"
                       type="button"
                     >
                       24
                     </button>
-                    <button class="btn-quick-size" data-size="32" type="button">
+                    <button class="ui-segment-item btn-quick-size" data-size="32" type="button">
                       32
                     </button>
-                    <button class="btn-quick-size" data-size="48" type="button">
+                    <button class="ui-segment-item btn-quick-size" data-size="48" type="button">
                       48
                     </button>
-                    <button class="btn-quick-size" data-size="64" type="button">
+                    <button class="ui-segment-item btn-quick-size" data-size="64" type="button">
                       64
                     </button>
                   </div>
@@ -189,14 +189,14 @@ export const inspectorSidebarTemplate = `
                     role="group"
                   >
                     <button
-                      class="btn-quick-ratio geometry-active"
+                      class="ui-segment-item btn-quick-ratio geometry-active"
                       data-ratio="1:1"
                       type="button"
                     >
                       1:1
                     </button>
                     <button
-                      class="btn-quick-ratio"
+                      class="ui-segment-item btn-quick-ratio"
                       data-ratio="4:3"
                       data-tooltip="Double-click to flip"
                       type="button"
@@ -204,7 +204,7 @@ export const inspectorSidebarTemplate = `
                       4:3
                     </button>
                     <button
-                      class="btn-quick-ratio"
+                      class="ui-segment-item btn-quick-ratio"
                       data-ratio="16:9"
                       data-tooltip="Double-click to flip"
                       type="button"
@@ -220,13 +220,13 @@ export const inspectorSidebarTemplate = `
                 <div class="geometry-property-ctrl">
                   <div
                     aria-label="Safe Margin"
-                    class="precision-scrubber geometry-scrubber"
+                    class="precision-scrubber ui-scrubber-surface geometry-scrubber"
                     data-id="padding"
                     role="group"
                   >
                     <div class="scrubber-bar"></div>
                     <button
-                      class="scrubber-step-btn"
+                      class="ui-segment-item scrubber-step-btn"
                       data-action="dec"
                       tabindex="-1"
                       type="button"
@@ -237,7 +237,7 @@ export const inspectorSidebarTemplate = `
                       <span class="scrubber-val">2.0</span>
                     </div>
                     <button
-                      class="scrubber-step-btn"
+                      class="ui-segment-item scrubber-step-btn"
                       data-action="inc"
                       tabindex="-1"
                       type="button"
@@ -261,13 +261,13 @@ export const inspectorSidebarTemplate = `
                 <div class="geometry-property-ctrl">
                   <div
                     aria-label="Corner Radius"
-                    class="precision-scrubber geometry-scrubber"
+                    class="precision-scrubber ui-scrubber-surface geometry-scrubber"
                     data-id="radius"
                     role="group"
                   >
                     <div class="scrubber-bar"></div>
                     <button
-                      class="scrubber-step-btn"
+                      class="ui-segment-item scrubber-step-btn"
                       data-action="dec"
                       tabindex="-1"
                       type="button"
@@ -278,7 +278,7 @@ export const inspectorSidebarTemplate = `
                       <span class="scrubber-val">2.0</span>
                     </div>
                     <button
-                      class="scrubber-step-btn"
+                      class="ui-segment-item scrubber-step-btn"
                       data-action="inc"
                       tabindex="-1"
                       type="button"
@@ -317,13 +317,13 @@ export const inspectorSidebarTemplate = `
                 class="ui-chip-group"
                 role="group"
               >
-                <button class="ui-chip" id="btnGuidesCore" type="button">
+                <button class="ui-interactive-tonal ui-chip" id="btnGuidesCore" type="button">
                   Core
                 </button>
-                <button class="ui-chip" id="btnGuidesAll" type="button">
+                <button class="ui-interactive-tonal ui-chip" id="btnGuidesAll" type="button">
                   All
                 </button>
-                <button class="ui-chip" id="btnGuidesClear" type="button">
+                <button class="ui-interactive-tonal ui-chip" id="btnGuidesClear" type="button">
                   None
                 </button>
               </div>
@@ -337,7 +337,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-circle"
                     viewBox="0 0 14 14"
@@ -356,7 +356,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-square"
                     viewBox="0 0 14 14"
@@ -375,7 +375,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-safe-zone"
                     viewBox="0 0 14 14"
@@ -395,7 +395,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg class="guide-icon guide-color-axes" viewBox="0 0 14 14">
                     <path d="M7 1v12M1 7h12" />
                   </svg>
@@ -411,7 +411,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-rect-h"
                     viewBox="0 0 14 14"
@@ -430,7 +430,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-rect-v"
                     viewBox="0 0 14 14"
@@ -449,7 +449,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-harmonic"
                     viewBox="0 0 14 14"
@@ -469,7 +469,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-concentric"
                     viewBox="0 0 14 14"
@@ -490,7 +490,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg class="guide-icon guide-color-rays" viewBox="0 0 14 14">
                     <path d="M1.8 10.1 12.2 4.1M3.9 12.2 10.1 1.8" />
                   </svg>
@@ -507,7 +507,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-thirds"
                     viewBox="0 0 14 14"
@@ -528,7 +528,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon guide-color-diagonals"
                     viewBox="0 0 14 14"
@@ -547,40 +547,13 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg class="guide-icon guide-color-pixel" viewBox="0 0 14 14">
                     <path
-                      d="M1.5 1.5h11v11h-11zM4.25 1.5v11M7 1.5v11M9.75 1.5v11M1.5 4.25h11M1.5 7h11M1.5 9.75h11"
+                      d="M1.75 1.75h10.5v10.5h-10.5zM5.25 1.75v10.5M8.75 1.75v10.5M1.75 5.25h10.5M1.75 8.75h10.5"
                     />
                   </svg>
                   <span class="truncate">Pixel Grid</span>
-                </div>
-                ${ICONS.check}
-              </button>
-
-              <button
-                aria-checked="false"
-                class="layer-toggle layer-toggle--span-2"
-                data-key="showIllustrationSpecial"
-                data-tooltip="Ground baseline & corner badge zone"
-                role="switch"
-                type="button"
-              >
-                <div class="layer-toggle__lead">
-                  <svg
-                    class="guide-icon guide-color-illustration"
-                    viewBox="0 0 14 14"
-                  >
-                    <line
-                      stroke-dasharray="1.5 1"
-                      x1="1.5"
-                      x2="8.5"
-                      y1="10.5"
-                      y2="10.5"
-                    />
-                    <circle cx="10" cy="10" r="2.5" stroke-dasharray="1.5 1" />
-                  </svg>
-                  <span class="truncate">Baseline & Notch</span>
                 </div>
                 ${ICONS.check}
               </button>
@@ -670,7 +643,7 @@ export const inspectorSidebarTemplate = `
             </div>
 
             <div class="qa-specs-list">
-              <div class="qa-specs-row">
+              <div class="ui-row-between qa-specs-row">
                 <span class="qa-specs-row__key">Bounds</span>
                 <span
                   class="qa-specs-row__val tnum truncate font-mono"
@@ -678,7 +651,7 @@ export const inspectorSidebarTemplate = `
                   >—</span
                 >
               </div>
-              <div class="qa-specs-row">
+              <div class="ui-row-between qa-specs-row">
                 <span class="qa-specs-row__key">Visual Bounds</span>
                 <span
                   class="qa-specs-row__val tnum truncate font-mono"
@@ -686,7 +659,7 @@ export const inspectorSidebarTemplate = `
                   >—</span
                 >
               </div>
-              <div class="qa-specs-row">
+              <div class="ui-row-between qa-specs-row">
                 <span class="qa-specs-row__key">Strokes</span>
                 <span
                   class="qa-specs-row__val truncate font-mono"
@@ -694,7 +667,7 @@ export const inspectorSidebarTemplate = `
                   >—</span
                 >
               </div>
-              <div class="qa-specs-row">
+              <div class="ui-row-between qa-specs-row">
                 <span class="qa-specs-row__key">Visual Center</span>
                 <span
                   class="qa-specs-row__val tnum font-mono"
@@ -729,10 +702,10 @@ export const inspectorSidebarTemplate = `
                 class="ui-chip-group"
                 role="group"
               >
-                <button class="ui-chip" id="btnQaLayersAll" type="button">
+                <button class="ui-interactive-tonal ui-chip" id="btnQaLayersAll" type="button">
                   All
                 </button>
-                <button class="ui-chip" id="btnQaLayersClear" type="button">
+                <button class="ui-interactive-tonal ui-chip" id="btnQaLayersClear" type="button">
                   None
                 </button>
               </div>
@@ -746,7 +719,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg class="guide-icon qa-color-subpixel" viewBox="0 0 14 14">
                     <circle cx="7" cy="7" fill="currentColor" r="2.5" />
                     <path d="M7 1v12M1 7h12" />
@@ -763,7 +736,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg class="guide-icon qa-color-bleed" viewBox="0 0 14 14">
                     <rect height="11" width="11" x="1.5" y="1.5" />
                     <line x1="1.5" x2="12.5" y1="1.5" y2="12.5" />
@@ -780,7 +753,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon qa-color-optical-bounds"
                     viewBox="0 0 14 14"
@@ -805,7 +778,7 @@ export const inspectorSidebarTemplate = `
                 role="switch"
                 type="button"
               >
-                <div class="layer-toggle__lead">
+                <div class="ui-lead layer-toggle__lead">
                   <svg
                     class="guide-icon qa-color-optical-center"
                     viewBox="0 0 14 14"
@@ -820,6 +793,12 @@ export const inspectorSidebarTemplate = `
             </div>
           </section>
         </div>
+
+        <!-- TAB 3: Batch Rename Rules (shown only in Rename workspace view) -->
+        <div
+          class="inspector-sidebar__pane app-scroll is-hidden"
+          id="tabPaneRename"
+        ></div>
 
         <footer class="inspector-sidebar__footer">
           <a

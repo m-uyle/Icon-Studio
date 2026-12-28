@@ -151,8 +151,6 @@ export function initGeometryControls(
     state.height = p.height;
     state.padding = p.padding;
     state.radius = p.radius;
-    state.showIllustrationSpecial = Boolean(p.special);
-
     clampScrubbers();
     OpticalAnalyzer.clearCache();
     sync();

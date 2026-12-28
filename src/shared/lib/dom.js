@@ -10,6 +10,57 @@ const STARTS_WITH_DIGIT_REGEX = /^[0-9]/u;
 const INVALID_FILENAME_CHARS_REGEX = /[/\\?*:<>"|]/gu;
 const PATH_TRAVERSAL_REGEX = /\.\./gu;
 const MAC_PLATFORM_REGEX = /Mac|iPhone|iPad|iPod/iu;
+const IME_TIMESTAMP_WINDOW_MS = 50;
+
+/**
+ * Strips a trailing `.svg` extension (case-insensitive) and trims surrounding whitespace.
+ *
+ * @param {unknown} name
+ * @returns {string} Base icon name without extension
+ */
+export const stripSvgExtension = (name) =>
+  String(name ?? "")
+    .trim()
+    .replace(SVG_EXT_REGEX, "")
+    .trim();
+
+/**
+ * Ensures a sanitized base name ends with `.svg`, returning an empty string when blank.
+ *
+ * @param {unknown} baseName
+ * @returns {string} Filename ending in `.svg`, or `""` if input is blank
+ */
+export const ensureSvgExtension = (baseName) => {
+  const cleaned = stripSvgExtension(baseName)
+    .replace(INVALID_FILENAME_CHARS_REGEX, "_")
+    .replace(PATH_TRAVERSAL_REGEX, "_")
+    .trim();
+  return cleaned ? `${cleaned}.svg` : "";
+};
+
+/**
+ * Tracks IME composition completion timestamps so Enter handlers avoid premature submit
+ * on browsers (such as Safari) that dispatch `compositionend` before the confirming keydown.
+ */
+export const createImeEnterGuard = () => {
+  let lastCompositionEndAt = null;
+
+  const markCompositionEnd = (event) => {
+    lastCompositionEndAt = event.timeStamp;
+  };
+
+  const isComposingEnter = (event) => {
+    if (event.isComposing) {
+      return true;
+    }
+    return (
+      lastCompositionEndAt !== null &&
+      Math.abs(event.timeStamp - lastCompositionEndAt) < IME_TIMESTAMP_WINDOW_MS
+    );
+  };
+
+  return { markCompositionEnd, isComposingEnter };
+};
 
 /**
  * Escapes unsafe HTML characters in a string.
@@ -147,6 +198,17 @@ function isMacPlatform() {
  *
  * @returns {'⌘V' | 'Ctrl+V'}
  */
+export const syncActiveToggleButtons = (buttons, activeValue, attrName) => {
+  for (const { el, value } of buttons) {
+    if (!el) {
+      continue;
+    }
+    const isActive = value === activeValue;
+    el.classList.toggle("is-active", isActive);
+    el.setAttribute(attrName, isActive ? "true" : "false");
+  }
+};
+
 export function getPasteShortcutLabel() {
   return isMacPlatform() ? "⌘V" : "Ctrl+V";
 }

@@ -1,127 +1,54 @@
+import { bindScrubberCore } from "../scrubberCore.js";
+
 /**
  * Reusable PrecisionScrubber behavior (drag, step +/-, direct numeric input, keyboard arrows/Enter).
  */
-
 export function bindPrecisionScrubber(
   scrubberEl,
   { getValue, getBounds, onChange }
 ) {
   const input = scrubberEl.querySelector(".scrubber-input");
-  let isDragging = false;
-  let startX = 0;
-  let startVal = 0;
-  let didMove = false;
 
-  const openEditor = () => {
-    if (!input) {
-      return;
-    }
-    const bounds = getBounds();
-    input.step = String(bounds.step);
-    input.min = String(bounds.min);
-    input.max = String(bounds.max);
-    input.classList.remove("is-hidden");
-    input.value = String(getValue());
-    input.focus();
-    input.select();
-  };
-
-  const commitEditor = () => {
-    if (!input || input.classList.contains("is-hidden")) {
-      return;
-    }
-    input.classList.add("is-hidden");
-    const parsed = Number.parseFloat(input.value);
-    if (Number.isFinite(parsed)) {
-      onChange(parsed);
-    }
-  };
-
-  scrubberEl.addEventListener("keydown", (e) => {
-    if (e.target === input) {
-      return;
-    }
-    const bounds = getBounds();
-    const step = bounds.step * (e.shiftKey ? 4 : 1);
-    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-      e.preventDefault();
-      onChange(getValue() + step);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-      e.preventDefault();
-      onChange(getValue() - step);
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      openEditor();
-    }
-  });
-
-  scrubberEl.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".scrubber-step-btn") || e.target === input) {
-      return;
-    }
-    isDragging = true;
-    didMove = false;
-    startX = e.clientX;
-    startVal = getValue();
-    try {
-      scrubberEl.setPointerCapture(e.pointerId);
-    } catch {}
-  });
-
-  scrubberEl.addEventListener("pointermove", (e) => {
-    if (!isDragging) {
-      return;
-    }
-    const dx = e.clientX - startX;
-    if (!didMove && Math.abs(dx) > 2) {
-      didMove = true;
-    }
-    if (!didMove) {
-      return;
-    }
-    const bounds = getBounds();
-    const mult = e.shiftKey ? 4 : e.altKey ? 0.2 : 1;
-    onChange(startVal + dx * (bounds.step / 5) * mult);
-  });
-
-  const endDrag = (e) => {
-    if (!isDragging) {
-      return;
-    }
-    isDragging = false;
-    try {
-      scrubberEl.releasePointerCapture(e.pointerId);
-    } catch {}
-    if (!didMove && e.type === "pointerup") {
-      openEditor();
-    }
-  };
-
-  scrubberEl.addEventListener("pointerup", endDrag);
-  scrubberEl.addEventListener("pointercancel", endDrag);
-
-  if (input) {
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        commitEditor();
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        input.classList.add("is-hidden");
-        scrubberEl.focus();
-      }
-    });
-    input.addEventListener("blur", commitEditor);
-  }
-
-  scrubberEl.querySelectorAll(".scrubber-step-btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
+  const { signal, destroy } = bindScrubberCore(scrubberEl, input, {
+    ignoreTarget: (target) => Boolean(target.closest?.(".scrubber-step-btn")),
+    onPrepareEditor: (el) => {
       const bounds = getBounds();
-      const delta = btn.dataset.action === "inc" ? bounds.step : -bounds.step;
-      onChange(getValue() + delta);
-    });
+      el.step = String(bounds.step);
+      el.min = String(bounds.min);
+      el.max = String(bounds.max);
+      el.value = String(getValue());
+    },
+    onCommitEditor: (el) => {
+      const parsed = Number.parseFloat(el.value);
+      if (Number.isFinite(parsed)) {
+        onChange(parsed);
+      }
+    },
+    onStepKey: (dir, e) => {
+      const bounds = getBounds();
+      const step = bounds.step * (e.shiftKey ? 4 : 1);
+      onChange(getValue() + dir * step);
+    },
+    onDragStart: () => getValue(),
+    onDragMove: (dx, e, startVal) => {
+      const bounds = getBounds();
+      const mult = e.shiftKey ? 4 : e.altKey ? 0.2 : 1;
+      onChange(startVal + dx * (bounds.step / 5) * mult);
+    },
   });
+
+  for (const btn of scrubberEl.querySelectorAll(".scrubber-step-btn")) {
+    btn.addEventListener(
+      "click",
+      (e) => {
+        e.stopPropagation();
+        const bounds = getBounds();
+        const delta = btn.dataset.action === "inc" ? bounds.step : -bounds.step;
+        onChange(getValue() + delta);
+      },
+      { signal }
+    );
+  }
 
   function sync() {
     const val = getValue();
@@ -146,9 +73,9 @@ export function bindPrecisionScrubber(
         range <= 0
           ? 0
           : Math.max(0, Math.min(100, ((val - bounds.min) / range) * 100));
-      bar.style.width = `${pct}%`;
+      bar.style.setProperty("--scrubber-pct", `${pct}%`);
     }
   }
 
-  return { sync };
+  return { sync, destroy };
 }

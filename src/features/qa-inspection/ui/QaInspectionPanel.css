@@ -96,13 +96,6 @@
     font-size: var(--fs-sm);
   }
 
-  .qa-specs-row {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    justify-content: space-between;
-  }
-
   .qa-specs-row__key {
     flex-shrink: 0;
     font-weight: var(--fw-regular);

@@ -1,26 +1,24 @@
 export const matrixDashboardTemplate = `
-        <section class="matrix-area app-scroll is-hidden" id="matrixArea">
+        <section class="workspace-pane matrix-area app-scroll is-hidden" id="matrixArea">
           <div class="matrix-empty-prompt is-hidden" id="matrixEmptyBanner">
-            <span>No icon loaded</span>
-            <span class="matrix-empty-prompt__sep">·</span>
             <button
-              class="ui-link-btn"
+              class="ui-btn ui-btn--lg"
               id="btnMatrixLoadSamples"
               type="button"
             >
-              Try sample icons
+              Try demo icons
             </button>
           </div>
 
           <div class="matrix-container">
             <!-- SECTION 1: Scale & Raster -->
             <div class="matrix-card">
-              <div class="matrix-card__header">
+              <div class="ui-row-between matrix-card__header">
                 <h3 class="matrix-card__title">Sizes & Pixels</h3>
                 <div class="matrix-card__controls">
                   <button
                     aria-pressed="false"
-                    class="matrix-blur-btn"
+                    class="ui-interactive-tonal matrix-blur-btn"
                     data-tooltip="Blur silhouette to check clarity"
                     id="btnMatrixSquint"
                     type="button"
@@ -34,7 +32,7 @@ export const matrixDashboardTemplate = `
                   >
                     <button
                       aria-checked="true"
-                      class="ui-segmented__btn ui-segmented__btn--xs is-active"
+                      class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs is-active"
                       id="btnSizeBgLight"
                       role="radio"
                       type="button"
@@ -43,7 +41,7 @@ export const matrixDashboardTemplate = `
                     </button>
                     <button
                       aria-checked="false"
-                      class="ui-segmented__btn ui-segmented__btn--xs"
+                      class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
                       id="btnSizeBgDark"
                       role="radio"
                       type="button"
@@ -52,7 +50,7 @@ export const matrixDashboardTemplate = `
                     </button>
                     <button
                       aria-checked="false"
-                      class="ui-segmented__btn ui-segmented__btn--xs"
+                      class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
                       id="btnSizeBgCheckers"
                       role="radio"
                       type="button"
@@ -146,7 +144,7 @@ export const matrixDashboardTemplate = `
 
                 <!-- Interactive Pixel Loupe -->
                 <div class="matrix-loupe-card">
-                  <div class="matrix-loupe-card__head">
+                  <div class="ui-row-between matrix-loupe-card__head">
                     <span class="matrix-loupe-card__title">Pixel Loupe</span>
                     <span
                       class="matrix-loupe-card__target font-mono"
@@ -166,7 +164,7 @@ export const matrixDashboardTemplate = `
 
             <!-- SECTION 2: Surfaces & States -->
             <div class="matrix-card">
-              <div class="matrix-card__header">
+              <div class="ui-row-between matrix-card__header">
                 <h3 class="matrix-card__title">Surfaces</h3>
               </div>
 
@@ -200,7 +198,7 @@ export const matrixDashboardTemplate = `
 
             <!-- SECTION 3: Real UI Contexts -->
             <div class="matrix-card">
-              <div class="matrix-card__header">
+              <div class="ui-row-between matrix-card__header">
                 <h3 class="matrix-card__title">In UI</h3>
               </div>
 

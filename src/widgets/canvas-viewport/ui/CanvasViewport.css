@@ -95,19 +95,15 @@
 
   #layerGrid,
   #layerKeylines,
-  #layerIllustrationGuides,
   .layer-grid,
-  .layer-keylines,
-  .layer-illustration {
+  .layer-keylines {
     transition: opacity var(--tr-base);
   }
 
   .inspection-mode #layerGrid,
   .inspection-mode #layerKeylines,
-  .inspection-mode #layerIllustrationGuides,
   .inspection-mode .layer-grid,
-  .inspection-mode .layer-keylines,
-  .inspection-mode .layer-illustration {
+  .inspection-mode .layer-keylines {
     opacity: 0.3;
   }
 

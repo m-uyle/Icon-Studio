@@ -12,6 +12,7 @@
 /* Features */
 @import "../features/geometry-controls/ui/GeometryControls.css";
 @import "../features/qa-inspection/ui/QaInspectionPanel.css";
+@import "../features/batch-rename/ui/RenameRulesPanel.css";
 @import "../features/onboarding/ui/WelcomeModal.css";
 @import "../features/batch-import/ui/GlobalDropZone.css";
 
@@ -20,6 +21,7 @@
 @import "../widgets/workspace-header/ui/WorkspaceHeader.css";
 @import "../widgets/canvas-viewport/ui/CanvasViewport.css";
 @import "../widgets/matrix-dashboard/ui/MatrixDashboard.css";
+@import "../widgets/rename-dashboard/ui/RenameDashboard.css";
 @import "../widgets/inspector-sidebar/ui/InspectorSidebar.css";
 
 /* Pages */

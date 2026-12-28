@@ -17,7 +17,7 @@ export const assetsSidebarTemplate = `
               </div>
               <button
                 aria-label="Clear queue"
-                class="assets-clear-btn is-hidden"
+                class="ui-danger-icon-btn is-hidden"
                 data-tooltip="Clear queue"
                 id="btnClearSvg"
                 type="button"
@@ -82,7 +82,7 @@ export const assetsSidebarTemplate = `
                   role="group"
                 >
                   <button
-                    class="ui-chip"
+                    class="ui-interactive-tonal ui-chip"
                     data-tooltip="Compare all icons side by side"
                     id="btnCompareAll"
                     type="button"
@@ -90,7 +90,7 @@ export const assetsSidebarTemplate = `
                     All
                   </button>
                   <button
-                    class="ui-chip"
+                    class="ui-interactive-tonal ui-chip"
                     data-tooltip="Exit multi-compare"
                     id="btnCompareReset"
                     type="button"
@@ -103,6 +103,12 @@ export const assetsSidebarTemplate = `
                 class="batch-items-list app-scroll"
                 id="batchItemsList"
               ></div>
+              <div
+                aria-live="polite"
+                class="sr-only"
+                id="queueLiveRegion"
+                role="status"
+              ></div>
             </div>
 
             <!-- Bottom Artwork Fit, Compare Layout & Orientation Bar (hidden when empty) -->
@@ -114,7 +120,7 @@ export const assetsSidebarTemplate = `
               >
                 <button
                   aria-checked="true"
-                  class="ui-segmented__btn ui-segmented__btn--xs is-active"
+                  class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs is-active"
                   data-tooltip="Original size (1:1)"
                   id="btnFitCanvas"
                   role="radio"
@@ -124,7 +130,7 @@ export const assetsSidebarTemplate = `
                 </button>
                 <button
                   aria-checked="false"
-                  class="ui-segmented__btn ui-segmented__btn--xs"
+                  class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
                   data-tooltip="Fit inside safe margin"
                   id="btnFitSafe"
                   role="radio"
@@ -208,7 +214,7 @@ export const assetsSidebarTemplate = `
             >
               <button
                 aria-checked="true"
-                class="ui-segmented__btn ui-segmented__btn--22 is-active"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--22 is-active"
                 data-tooltip="Figma & Web SVG"
                 id="expFmtFigma"
                 role="radio"
@@ -218,7 +224,7 @@ export const assetsSidebarTemplate = `
               </button>
               <button
                 aria-checked="false"
-                class="ui-segmented__btn ui-segmented__btn--22"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--22"
                 data-tooltip="React JSX Component"
                 id="expFmtReact"
                 role="radio"
@@ -228,7 +234,7 @@ export const assetsSidebarTemplate = `
               </button>
               <button
                 aria-checked="false"
-                class="ui-segmented__btn ui-segmented__btn--22"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--22"
                 data-tooltip="Android Vector XML"
                 id="expFmtAndroid"
                 role="radio"
@@ -246,7 +252,7 @@ export const assetsSidebarTemplate = `
             >
               <button
                 aria-checked="false"
-                class="ui-segmented__btn ui-segmented__btn--22"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--22"
                 data-tooltip="Icon only"
                 id="expTargetClean"
                 role="radio"
@@ -256,7 +262,7 @@ export const assetsSidebarTemplate = `
               </button>
               <button
                 aria-checked="true"
-                class="ui-segmented__btn ui-segmented__btn--22 is-active"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--22 is-active"
                 data-tooltip="Grid template only"
                 id="expTargetGuides"
                 role="radio"
@@ -266,7 +272,7 @@ export const assetsSidebarTemplate = `
               </button>
               <button
                 aria-checked="false"
-                class="ui-segmented__btn ui-segmented__btn--22"
+                class="ui-segment-item ui-segmented__btn ui-segmented__btn--22"
                 data-tooltip="Icon with grid"
                 id="expTargetComposite"
                 role="radio"
@@ -278,7 +284,7 @@ export const assetsSidebarTemplate = `
 
             <div class="export-actions">
               <button
-                class="ui-btn ui-btn--primary ui-btn--lg"
+                class="ui-btn"
                 id="btnCopyDevCode"
                 type="button"
               >
@@ -296,7 +302,11 @@ export const assetsSidebarTemplate = `
                 </svg>
                 <span id="btnCopyDevCodeLabel">Copy Grid SVG</span>
               </button>
-              <button class="ui-btn" id="btnDownloadSingle" type="button">
+              <button
+                class="ui-btn ui-btn--primary ui-btn--lg"
+                id="btnDownloadSingle"
+                type="button"
+              >
                 <svg
                   class="export-btn-icon"
                   fill="none"

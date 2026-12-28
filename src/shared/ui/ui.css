@@ -3,10 +3,12 @@
    Aggregates all encapsulated UI component styles.
    ========================================================================== */
 
+@import "./primitives.css";
 @import "./Panel/Panel.css";
 @import "./Tabs/Tabs.css";
 @import "./Button/Button.css";
 @import "./Tag/Tag.css";
+@import "./Input/Input.css";
 @import "./Checkbox/Checkbox.css";
 @import "./Icon/Icon.css";
 @import "./SegmentedControl/SegmentedControl.css";

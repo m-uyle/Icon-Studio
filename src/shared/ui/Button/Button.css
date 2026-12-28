@@ -8,9 +8,6 @@
   }
 
   .ui-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     height: var(--ctrl-h-xs);
     padding: 0 var(--space-2);
     font-size: var(--fs-xs);
@@ -18,11 +15,6 @@
     color: var(--ink-secondary);
     white-space: nowrap;
     background: var(--surface-ctrl);
-    border-radius: var(--radius-full);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .ui-chip:hover:not(:disabled) {
@@ -121,26 +113,5 @@
   .ui-btn--icon:hover {
     color: var(--ink-primary);
     background: var(--surface-ctrl-hover);
-  }
-
-  /* Inline Link Button (e.g. prompt actions) */
-  .ui-link-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 0;
-    font-family: inherit;
-    font-size: var(--fs-sm);
-    font-weight: var(--fw-medium);
-    color: var(--ink-primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-    background: transparent;
-    border: none;
-    transition: color var(--tr-fast);
-  }
-
-  .ui-link-btn:hover {
-    color: var(--ink-secondary);
   }
 }

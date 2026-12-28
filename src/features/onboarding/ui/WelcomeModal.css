@@ -38,10 +38,6 @@
   }
 
   .welcome-feature__desc {
-    margin: 0;
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-    color: var(--ink-secondary);
     text-wrap: pretty;
   }
 }

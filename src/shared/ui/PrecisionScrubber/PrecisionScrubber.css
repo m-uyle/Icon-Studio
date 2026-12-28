@@ -1,19 +1,10 @@
 @layer components {
   /* --- Precision Scrubber --- */
   .geometry-scrubber {
-    position: relative;
-    display: flex;
-    align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: var(--ctrl-h-md);
     padding: var(--segmented-pad);
     overflow: hidden;
-    touch-action: none;
-    cursor: ew-resize;
-    background: var(--surface-ctrl);
-    border-radius: var(--radius-base);
-    transition: background-color var(--tr-fast);
   }
 
   .geometry-scrubber:hover {
@@ -29,6 +20,7 @@
     top: 0;
     bottom: 0;
     left: 0;
+    width: var(--scrubber-pct, 0%);
     height: 100%;
     pointer-events: none;
     background: var(--surface-ctrl-hover);
@@ -42,20 +34,12 @@
   .geometry-scrubber .scrubber-step-btn {
     position: relative;
     z-index: var(--z-control);
-    display: flex;
     flex: 0 0 var(--scrubber-btn-size);
-    align-items: center;
-    justify-content: center;
     width: var(--scrubber-btn-size);
     height: var(--scrubber-btn-size);
     font-size: var(--fs-sm);
     line-height: 1;
     color: var(--ink-faint);
-    border-radius: max(0px, calc(var(--radius-base) - var(--segmented-pad)));
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .geometry-scrubber .scrubber-step-btn:active {

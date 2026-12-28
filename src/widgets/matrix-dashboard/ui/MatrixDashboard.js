@@ -35,6 +35,7 @@ export function initMatrixDashboard(rootEl, { getState, onLoadSamples } = {}) {
   const { signal } = ac;
 
   const matrixEmptyBanner = rootEl.querySelector("#matrixEmptyBanner");
+  const matrixContainer = rootEl.querySelector(".matrix-container");
   const btnMatrixLoadSamples = rootEl.querySelector("#btnMatrixLoadSamples");
   const sizeScaleGround = rootEl.querySelector("#sizeScaleGround");
 
@@ -254,6 +255,7 @@ export function initMatrixDashboard(rootEl, { getState, onLoadSamples } = {}) {
     const state = getState();
     const curIcon = state.batchQueue[state.batchIndex];
     matrixEmptyBanner?.classList.toggle("is-hidden", Boolean(curIcon));
+    matrixContainer?.classList.toggle("is-hidden", !curIcon);
 
     const W = state.width;
     const H = state.height;

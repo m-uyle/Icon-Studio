@@ -34,13 +34,13 @@ export function initWelcomeModal({ onLoadSamples } = {}) {
           <header class="ui-modal__header">
             <div class="ui-modal__titles">
               <h2 class="ui-modal__title" id="welcomeTitle">Welcome to Icon Studio</h2>
-              <p class="ui-modal__description">
+              <p class="ui-body-muted">
                 Parametric grid tooling and production QA for SVG icons.
               </p>
             </div>
             <button
               aria-label="Close dialog"
-              class="ui-modal__close"
+              class="ui-interactive-tonal ui-modal__close"
               data-modal-close
               type="button"
             >
@@ -59,7 +59,7 @@ export function initWelcomeModal({ onLoadSamples } = {}) {
               </div>
               <div class="welcome-feature__content">
                 <h3 class="welcome-feature__title">Instant Import</h3>
-                <p class="welcome-feature__desc">
+                <p class="ui-body-muted welcome-feature__desc">
                   Drop SVG files onto the window, or paste vectors directly from Figma or Illustrator with ${renderTag({ text: pasteShortcut, as: "kbd" })}.
                 </p>
               </div>
@@ -75,7 +75,7 @@ export function initWelcomeModal({ onLoadSamples } = {}) {
               </div>
               <div class="welcome-feature__content">
                 <h3 class="welcome-feature__title">Keylines & Quality Inspection</h3>
-                <p class="welcome-feature__desc">
+                <p class="ui-body-muted welcome-feature__desc">
                   Check keyline alignment and safe margin bleeds, catch stray subpixel points, and balance optical weight.
                 </p>
               </div>
@@ -90,7 +90,7 @@ export function initWelcomeModal({ onLoadSamples } = {}) {
               </div>
               <div class="welcome-feature__content">
                 <h3 class="welcome-feature__title">UI Testing & Production Export</h3>
-                <p class="welcome-feature__desc">
+                <p class="ui-body-muted welcome-feature__desc">
                   Preview 16–48px rendering across live contexts, then export SVG (clean or with guides), React, or Android XML.
                 </p>
               </div>

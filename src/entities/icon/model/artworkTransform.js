@@ -108,3 +108,52 @@ export function getCompareGridCols(count, compareCols = "auto") {
   }
   return 4;
 }
+
+/**
+ * Rebuilds `batchIndex` and `selectedCompareIndices` after sorting or reordering
+ * `batchQueue` so active selection and compare checkboxes follow their icon IDs.
+ */
+export const reindexQueueSelection = (state, activeId, comparedIds) => {
+  const nextActiveIdx = state.batchQueue.findIndex(
+    (item) => item.id === activeId
+  );
+  state.batchIndex = Math.max(nextActiveIdx, 0);
+
+  const nextCompare = new Set();
+  for (let i = 0; i < state.batchQueue.length; i += 1) {
+    if (comparedIds.has(state.batchQueue[i].id)) {
+      nextCompare.add(i);
+    }
+  }
+  state.selectedCompareIndices = nextCompare;
+};
+
+/**
+ * Reorders `state.batchQueue` in place while keeping active and compare selections bound to item IDs.
+ */
+export const reorderBatchQueue = (state, fromIndex, toIndex) => {
+  const len = state.batchQueue.length;
+  if (
+    fromIndex < 0 ||
+    toIndex < 0 ||
+    fromIndex >= len ||
+    toIndex >= len ||
+    fromIndex === toIndex
+  ) {
+    return false;
+  }
+
+  const activeId = state.batchQueue[state.batchIndex]?.id ?? null;
+  const comparedIds = new Set();
+  for (const idx of state.selectedCompareIndices) {
+    const id = state.batchQueue[idx]?.id;
+    if (id) {
+      comparedIds.add(id);
+    }
+  }
+
+  const [moved] = state.batchQueue.splice(fromIndex, 1);
+  state.batchQueue.splice(toIndex, 0, moved);
+  reindexQueueSelection(state, activeId, comparedIds);
+  return true;
+};

@@ -2,6 +2,8 @@ export {
   getArtworkTransform,
   getCompareGridCols,
   getSelectedIconsForDisplay,
+  reindexQueueSelection,
+  reorderBatchQueue,
 } from "./model/artworkTransform.js";
 
 export { getColoredArtworkMarkup } from "./model/colorizer.js";

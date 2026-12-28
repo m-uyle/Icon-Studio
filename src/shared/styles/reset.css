@@ -72,6 +72,6 @@
 
   *:focus-visible {
     outline: 0.125rem solid var(--border-focus);
-    outline-offset: 0.125rem;
+    outline-offset: 0;
   }
 }

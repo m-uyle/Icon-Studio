@@ -29,7 +29,6 @@ function createInitialState() {
     showThirds: false,
     showDiagonals: false,
     showPixelGrid: false,
-    showIllustrationSpecial: false,
 
     // QA & Bounds Layers (7)
     qaShowSubpixel: true,

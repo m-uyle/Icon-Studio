@@ -7,21 +7,16 @@ import {
   parseSvgToIconItem,
   readSvgFiles,
 } from "../../../features/batch-import/index.js";
+import { escapeHtml } from "../../../shared/lib/index.js";
+import { renderIcon, syncSegmentedButtons } from "../../../shared/ui/index.js";
 import {
-  createBatchZipPackage,
-  FORMAT_META,
-  generateDeveloperCode,
-  getSingleDownloadSpec,
-} from "../../../features/production-export/index.js";
-import {
-  copyToClipboard,
-  escapeHtml,
-  triggerBlobDownload,
-} from "../../../shared/lib/index.js";
-import { syncSegmentedButtons } from "../../../shared/ui/index.js";
+  createQueueReorderController,
+  startInlineRename,
+} from "../model/queueInteractions.js";
+import { initExportSection } from "./exportSection.js";
 
-const REMOVE_ICON_SVG =
-  '<svg class="batch-item__remove-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const REMOVE_ICON_SVG = renderIcon("close");
+const GRIP_ICON_SVG = renderIcon("grip");
 
 /**
  * Left Panel Widget: Laconic Assets Queue (Input) & Production Export (Output)
@@ -35,6 +30,7 @@ export function initAssetsSidebar(
     onFitModeChanged,
     onTransformArtwork,
     onCompareChanged,
+    onItemRenamed,
     showToast,
   }
 ) {
@@ -57,34 +53,18 @@ export function initAssetsSidebar(
   const batchListCol = rootEl.querySelector("#batchListCol");
   const batchListHeader = rootEl.querySelector("#batchListHeader");
   const batchItemsList = rootEl.querySelector("#batchItemsList");
+  const queueLiveRegion = rootEl.querySelector("#queueLiveRegion");
   const batchCompareActions = rootEl.querySelector("#batchCompareActions");
+  let cancelActiveRename = null;
   const btnCompareAll = rootEl.querySelector("#btnCompareAll");
   const btnCompareReset = rootEl.querySelector("#btnCompareReset");
 
-  const expTargetButtons = [
-    { el: rootEl.querySelector("#expTargetGuides"), value: "guides" },
-    { el: rootEl.querySelector("#expTargetClean"), value: "clean" },
-    { el: rootEl.querySelector("#expTargetComposite"), value: "composite" },
-  ];
   const fitModeButtons = [
     { el: btnFitCanvas, value: "canvas" },
     { el: btnFitSafe, value: "safe" },
   ];
-
-  const expFormatButtons = [
-    { el: rootEl.querySelector("#expFmtFigma"), value: "figma" },
-    { el: rootEl.querySelector("#expFmtReact"), value: "react" },
-    { el: rootEl.querySelector("#expFmtAndroid"), value: "androidXml" },
-  ];
-  const exportTargetRow = rootEl.querySelector("#exportTargetRow");
-  const btnCopyDevCode = rootEl.querySelector("#btnCopyDevCode");
-  const btnCopyDevCodeLabel = rootEl.querySelector("#btnCopyDevCodeLabel");
-  const btnDownloadSingle = rootEl.querySelector("#btnDownloadSingle");
-  const btnDownloadSingleLabel = rootEl.querySelector(
-    "#btnDownloadSingleLabel"
-  );
-  const iconDownloadFile = rootEl.querySelector("#iconDownloadFile");
-  const iconDownloadZip = rootEl.querySelector("#iconDownloadZip");
+  const exportSection = initExportSection(rootEl, { getState, showToast });
+  const syncExportControls = exportSection.sync;
 
   function appendSvgString(raw, filename, shouldNotify = true) {
     const state = getState();
@@ -133,6 +113,25 @@ export function initAssetsSidebar(
     }
   }
 
+  function syncActiveBadge() {
+    const state = getState();
+    const total = state.batchQueue.length;
+    const hasItems = total > 0;
+    const compareCount = state.selectedCompareIndices.size;
+    const isComparing = compareCount >= 2;
+    if (assetsCountBadge) {
+      if (!hasItems) {
+        assetsCountBadge.textContent = "";
+      } else if (isComparing) {
+        assetsCountBadge.textContent = `${compareCount} / ${total} compared`;
+      } else {
+        assetsCountBadge.textContent = `${state.batchIndex + 1} / ${total}`;
+      }
+      assetsCountBadge.classList.toggle("is-hidden", !hasItems);
+      assetsCountBadge.classList.toggle("is-comparing", isComparing);
+    }
+  }
+
   function switchBatchIndex(newIdx) {
     const state = getState();
     if (!state.batchQueue.length) {
@@ -145,10 +144,22 @@ export function initAssetsSidebar(
     if (target >= state.batchQueue.length) {
       target = 0;
     }
+    if (state.batchIndex === target) {
+      return;
+    }
     state.batchIndex = target;
     state.artRotation = 0;
     state.artFlipH = false;
-    syncBatchUI();
+
+    // Update active state in place so native `dblclick` and focus are never lost.
+    if (batchItemsList) {
+      const rows = batchItemsList.querySelectorAll(".batch-item");
+      rows.forEach((row, idx) => {
+        row.classList.toggle("is-active", idx === target);
+      });
+      rows[target]?.scrollIntoView({ block: "nearest" });
+    }
+    syncActiveBadge();
     onBatchChanged(false);
   }
 
@@ -199,18 +210,7 @@ export function initAssetsSidebar(
 
     const compareCount = state.selectedCompareIndices.size;
     const isComparing = compareCount >= 2;
-
-    if (assetsCountBadge) {
-      if (!hasItems) {
-        assetsCountBadge.textContent = "";
-      } else if (isComparing) {
-        assetsCountBadge.textContent = `${compareCount} / ${total} compared`;
-      } else {
-        assetsCountBadge.textContent = `${state.batchIndex + 1} / ${total}`;
-      }
-      assetsCountBadge.classList.toggle("is-hidden", !hasItems);
-      assetsCountBadge.classList.toggle("is-comparing", isComparing);
-    }
+    syncActiveBadge();
 
     if (btnGridCols) {
       btnGridCols.classList.toggle("is-hidden", !isComparing);
@@ -238,15 +238,20 @@ export function initAssetsSidebar(
         const isCompared = state.selectedCompareIndices.has(idx);
 
         const itemEl = document.createElement("div");
-        itemEl.className = `batch-item${isActive ? " is-active" : ""}`;
+        itemEl.className = `ui-reorder-item batch-item${isActive ? " is-active" : ""}`;
+        itemEl.dataset.itemId = item.id;
         const checkboxHtml = canCompare
-          ? `<input type="checkbox" class="chk-compare-icon" data-index="${idx}" aria-label="Compare ${escapeHtml(item.name)}" ${isCompared ? "checked" : ""}>`
+          ? `<input type="checkbox" class="chk-compare-icon" id="chkCompare-${escapeHtml(item.id)}" name="chkCompare-${escapeHtml(item.id)}" data-index="${idx}" aria-label="Compare ${escapeHtml(item.name)}" ${isCompared ? "checked" : ""}>`
+          : "";
+        const handleHtml = canCompare
+          ? `<button type="button" class="ui-reorder-handle" aria-label="Reorder ${escapeHtml(item.name)}. Drag or press Alt+Up/Down" data-tooltip="Drag to reorder (Alt+↑/↓)">${GRIP_ICON_SVG}</button>`
           : "";
         itemEl.innerHTML = `
-          <div class="batch-item__lead">
+          <div class="ui-lead">
+            ${handleHtml}
             ${checkboxHtml}
-            <span class="batch-item__num tnum">${(idx + 1).toString().padStart(2, "0")}</span>
-            <span class="batch-item__name truncate">${escapeHtml(item.name)}</span>
+            <span class="ui-meta-label tnum">${(idx + 1).toString().padStart(2, "0")}</span>
+            <span class="batch-item__name truncate" title="Double-click to rename">${escapeHtml(item.name)}</span>
           </div>
           <button type="button" class="batch-item__remove" aria-label="Remove ${escapeHtml(item.name)}" data-tooltip="Remove icon (Delete)">${REMOVE_ICON_SVG}</button>
         `;
@@ -265,7 +270,36 @@ export function initAssetsSidebar(
           });
         }
 
-        itemEl.addEventListener("click", () => switchBatchIndex(idx));
+        const dragHandle = itemEl.querySelector(".ui-reorder-handle");
+        dragHandle?.addEventListener("click", (e) => e.stopPropagation());
+
+        const nameEl = itemEl.querySelector(".batch-item__name");
+        nameEl?.addEventListener("dblclick", (e) => {
+          e.stopPropagation();
+          cancelActiveRename?.();
+          cancelActiveRename = startInlineRename(itemEl, {
+            item,
+            allItems: state.batchQueue,
+            onCommit: (nextFilename) => {
+              cancelActiveRename = null;
+              item.name = nextFilename;
+              syncBatchUI();
+              onItemRenamed?.(item.id, nextFilename);
+              onBatchChanged(false);
+            },
+            onCancel: () => {
+              cancelActiveRename = null;
+            },
+            showToast,
+          });
+        });
+
+        itemEl.addEventListener("click", () => {
+          if (itemEl.classList.contains("is-renaming")) {
+            return;
+          }
+          switchBatchIndex(idx);
+        });
         itemEl
           .querySelector(".batch-item__remove")
           .addEventListener("click", (e) => {
@@ -288,75 +322,6 @@ export function initAssetsSidebar(
 
   function syncFitMode() {
     syncSegmentedButtons(fitModeButtons, getState().artFitMode, "aria-checked");
-  }
-
-  function syncExportControls() {
-    const state = getState();
-    const hasItems = state.batchQueue.length > 0;
-    if (!hasItems && state.exportCodeFormat !== "figma") {
-      state.exportCodeFormat = "figma";
-    }
-    const isSvg = state.exportCodeFormat === "figma";
-    const meta = FORMAT_META[state.exportCodeFormat] || FORMAT_META.figma;
-
-    expFormatButtons.forEach(({ el, value }) => {
-      if (!el || value === "figma") {
-        return;
-      }
-      el.disabled = !hasItems;
-      el.setAttribute(
-        "data-tooltip",
-        hasItems
-          ? value === "react"
-            ? "React JSX Component"
-            : "Android Vector XML"
-          : value === "react"
-            ? "Import an SVG to export React JSX"
-            : "Import an SVG to export Android XML"
-      );
-    });
-
-    exportTargetRow?.classList.toggle("is-hidden", !(hasItems && isSvg));
-    syncSegmentedButtons(
-      expFormatButtons,
-      state.exportCodeFormat,
-      "aria-checked"
-    );
-    syncSegmentedButtons(expTargetButtons, state.exportTarget, "aria-checked");
-
-    if (btnCopyDevCodeLabel) {
-      if (!hasItems && isSvg) {
-        btnCopyDevCodeLabel.textContent = "Copy Grid SVG";
-      } else {
-        btnCopyDevCodeLabel.textContent = meta.copyLabel || "Copy Code";
-      }
-    }
-    const selectedCount = state.selectedCompareIndices.size;
-    const isZipMode = selectedCount >= 2;
-    iconDownloadFile?.classList.toggle("is-hidden", isZipMode);
-    iconDownloadZip?.classList.toggle("is-hidden", !isZipMode);
-
-    if (btnDownloadSingleLabel) {
-      btnDownloadSingleLabel.textContent = isZipMode
-        ? `Download ZIP (${selectedCount})`
-        : `Download .${meta.ext}`;
-    }
-    if (btnDownloadSingle) {
-      if (isZipMode) {
-        const tip =
-          state.exportCodeFormat === "androidXml"
-            ? `Export ${selectedCount} selected Android XML files as ZIP`
-            : `Export ${selectedCount} selected .${meta.ext} files + index.ts as ZIP`;
-        btnDownloadSingle.setAttribute("data-tooltip", tip);
-      } else if (state.batchQueue.length >= 2) {
-        btnDownloadSingle.setAttribute(
-          "data-tooltip",
-          `Download active .${meta.ext} (select 2+ checkboxes for ZIP)`
-        );
-      } else {
-        btnDownloadSingle.removeAttribute("data-tooltip");
-      }
-    }
   }
 
   btnFitCanvas?.addEventListener(
@@ -529,62 +494,20 @@ export function initAssetsSidebar(
     { signal }
   );
 
-  expFormatButtons.forEach(({ el, value }) => {
-    el?.addEventListener(
-      "click",
-      () => {
-        getState().exportCodeFormat = value;
-        syncExportControls();
-      },
-      { signal }
-    );
-  });
-
-  expTargetButtons.forEach(({ el, value }) => {
-    el?.addEventListener(
-      "click",
-      () => {
-        getState().exportTarget = value;
-        syncExportControls();
-      },
-      { signal }
-    );
-  });
-
-  btnCopyDevCode?.addEventListener(
-    "click",
-    async () => {
-      const state = getState();
-      const code = generateDeveloperCode(state, state.exportCodeFormat);
-      const label = FORMAT_META[state.exportCodeFormat]?.toastLabel || "Code";
-      const ok = await copyToClipboard(code);
-      showToast(ok ? `${label} copied` : "Failed to copy to clipboard");
+  const queueReorder = createQueueReorderController(batchItemsList, {
+    getState,
+    liveRegionEl: queueLiveRegion,
+    isRenaming: () => Boolean(cancelActiveRename),
+    onReorder: () => {
+      syncBatchUI();
+      onBatchChanged(false);
     },
-    { signal }
-  );
-
-  btnDownloadSingle?.addEventListener(
-    "click",
-    () => {
-      const state = getState();
-      if (state.selectedCompareIndices.size >= 2) {
-        const { archiveName, blob, count } = createBatchZipPackage(state);
-        triggerBlobDownload(blob, archiveName);
-        showToast(`Exported ZIP (${count} selected)`);
-        return;
-      }
-      const { filename, mime, content } = getSingleDownloadSpec(
-        state,
-        state.exportCodeFormat
-      );
-      const blob = new Blob([content], { type: mime });
-      triggerBlobDownload(blob, filename);
-      showToast(`Downloaded ${filename}`);
-    },
-    { signal }
-  );
+  });
 
   function destroy() {
+    cancelActiveRename?.();
+    queueReorder.destroy();
+    exportSection.destroy();
     ac.abort();
   }
 
