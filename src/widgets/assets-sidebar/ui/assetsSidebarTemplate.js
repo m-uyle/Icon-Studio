@@ -100,7 +100,7 @@ export const assetsSidebarTemplate = `
                 </div>
               </div>
               <div
-                class="batch-items-list app-scroll"
+                class="batch-items-list ui-scroll"
                 id="batchItemsList"
               ></div>
               <div

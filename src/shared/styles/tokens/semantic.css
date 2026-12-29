@@ -11,7 +11,7 @@
     --surface-ctrl-pressed: var(--p-light-855);
 
     /* Calm tonal selected state for segments/toggles (eliminates harsh black spots) */
-    --surface-ctrl-selected: oklch(96.5% 0.004 255deg);
+    --surface-ctrl-selected: var(--surface-card);
     --surface-ctrl-active: var(--p-light-195);
     --surface-hud: oklch(98.6% 0.003 255deg / 94%);
     --surface-backdrop: oklch(0% 0 0deg / 40%);
@@ -71,6 +71,32 @@
     --qa-optical-center: var(--p-cyan-light);
     --qa-bleed: var(--p-rose-light);
     --checker-tint: oklch(50% 0.008 255deg / 8%);
+
+    /* Level 2: Optimizer Code Editor & Overlay Semantics */
+    --surface-code: oklch(14.5% 0.008 255deg);
+    --surface-code-header: oklch(18% 0.009 255deg);
+    --surface-code-ctrl: oklch(24% 0.01 255deg);
+    --surface-code-ctrl-hover: oklch(30% 0.011 255deg);
+    --surface-code-ctrl-active: oklch(35% 0.012 255deg);
+    --ink-code: oklch(88% 0.008 255deg);
+    --ink-code-muted: oklch(54% 0.01 255deg);
+    --border-code: oklch(22% 0.009 255deg);
+    --syntax-tag: oklch(69% 0.13 248deg);
+    --syntax-attr: oklch(85% 0.095 225deg);
+    --syntax-value: oklch(72% 0.1 45deg);
+    --syntax-comment: oklch(64% 0.1 138deg);
+    --syntax-punct: oklch(62% 0.008 255deg);
+    --optimize-xray-stroke: oklch(58% 0.22 255deg);
+    --optimize-node-anchor: oklch(62% 0.22 20deg);
+    --optimize-node-handle: oklch(60% 0.19 255deg);
+    --optimize-diff-match: var(--p-emerald-light);
+    --optimize-diff-delta: var(--p-amber-light);
+    --optimize-badge-bg: oklch(55% 0.16 155deg / 14%);
+    --optimize-badge-ink: oklch(38% 0.14 155deg);
+    --optimize-preview-light: oklch(99.5% 0 0deg);
+    --optimize-preview-dark: oklch(20% 0.01 255deg);
+    --optimize-preview-black: oklch(8% 0 0deg);
+    --optimize-preview-gray: oklch(56% 0.008 255deg);
   }
 
   [data-theme="dark"] {
@@ -144,5 +170,31 @@
     --qa-optical-center: var(--p-cyan-dark);
     --qa-bleed: var(--p-rose-dark);
     --checker-tint: oklch(100% 0 0deg / 6%);
+
+    /* Level 2: Optimizer Code Editor & Overlay Semantics (Dark) */
+    --surface-code: oklch(12.5% 0.007 255deg);
+    --surface-code-header: oklch(16.2% 0.008 255deg);
+    --surface-code-ctrl: oklch(22.5% 0.01 255deg);
+    --surface-code-ctrl-hover: oklch(28.5% 0.011 255deg);
+    --surface-code-ctrl-active: oklch(33.5% 0.012 255deg);
+    --ink-code: oklch(88% 0.008 255deg);
+    --ink-code-muted: oklch(54% 0.01 255deg);
+    --border-code: oklch(21% 0.009 255deg);
+    --syntax-tag: oklch(71% 0.13 248deg);
+    --syntax-attr: oklch(86% 0.095 225deg);
+    --syntax-value: oklch(74% 0.1 45deg);
+    --syntax-comment: oklch(65% 0.1 138deg);
+    --syntax-punct: oklch(62% 0.008 255deg);
+    --optimize-xray-stroke: oklch(68% 0.19 255deg);
+    --optimize-node-anchor: oklch(72% 0.19 20deg);
+    --optimize-node-handle: oklch(70% 0.16 255deg);
+    --optimize-diff-match: var(--p-emerald-dark);
+    --optimize-diff-delta: var(--p-amber-dark);
+    --optimize-badge-bg: oklch(72% 0.16 155deg / 18%);
+    --optimize-badge-ink: oklch(82% 0.14 155deg);
+    --optimize-preview-light: oklch(96% 0.004 255deg);
+    --optimize-preview-dark: oklch(19% 0.01 255deg);
+    --optimize-preview-black: oklch(8% 0 0deg);
+    --optimize-preview-gray: oklch(52% 0.008 255deg);
   }
 }

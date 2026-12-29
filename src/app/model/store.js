@@ -1,3 +1,5 @@
+import { DEFAULT_OPTIMIZE_OPTIONS } from "../../features/svg-optimizer/index.js";
+
 /**
  * Centralized reactive application store with selective subscriptions.
  */
@@ -39,7 +41,7 @@ function createInitialState() {
 
     artFitMode: "canvas",
     artDiffMode: false,
-    artColorMode: "theme",
+    artColorMode: "original",
     exportTarget: "guides",
     exportCodeFormat: "figma",
 
@@ -49,6 +51,12 @@ function createInitialState() {
     compareCols: "auto",
     artRotation: 0,
     artFlipH: false,
+
+    optimizeOptions: { ...DEFAULT_OPTIMIZE_OPTIONS },
+    optimizeBg: "auto",
+    optimizeCustomBg: "#f3f4f6",
+    optimizeViewMode: "split",
+    optimizeZoomMode: "fit",
 
     zoomMode: "fit",
     zoom: 1600,

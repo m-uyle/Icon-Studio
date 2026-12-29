@@ -18,6 +18,15 @@ export const workspaceHeaderTemplate = `
               <button
                 aria-selected="false"
                 class="ui-tabs__btn"
+                id="viewTabOptimize"
+                role="tab"
+                type="button"
+              >
+                <span>Optimize</span>
+              </button>
+              <button
+                aria-selected="false"
+                class="ui-tabs__btn"
                 id="viewTabMatrix"
                 role="tab"
                 type="button"
@@ -35,8 +44,6 @@ export const workspaceHeaderTemplate = `
               </button>
             </div>
           </div>
-
-          <h1 class="workspace-header__title">Icon Studio</h1>
 
           <div class="workspace-header__right">
             <button

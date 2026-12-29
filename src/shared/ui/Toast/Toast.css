@@ -17,9 +17,6 @@
     box-shadow: var(--shadow-floating);
     opacity: 0;
     transform: translateY(1.5rem);
-    transition:
-      transform var(--tr-base),
-      opacity var(--tr-base);
   }
 
   .ui-toast.is-visible {

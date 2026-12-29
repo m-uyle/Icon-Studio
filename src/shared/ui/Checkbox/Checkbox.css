@@ -28,9 +28,6 @@
     background-color: var(--surface-ctrl-hover);
     border: none;
     border-radius: max(0px, calc(var(--radius-base) - var(--segmented-pad)));
-    transition:
-      background-color var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .ui-checkbox__input:disabled,
@@ -85,7 +82,6 @@
     font-weight: var(--fw-regular);
     line-height: 1;
     color: var(--ink-secondary);
-    transition: color var(--tr-fast);
   }
 
   .ui-checkbox:hover:not(.is-disabled) .ui-checkbox__label {

@@ -25,6 +25,7 @@ export function initWorkspaceHeader(
 
   const viewButtons = [
     { el: rootEl.querySelector("#viewTabCanvas"), value: "canvas" },
+    { el: rootEl.querySelector("#viewTabOptimize"), value: "optimize" },
     { el: rootEl.querySelector("#viewTabMatrix"), value: "matrix" },
     { el: rootEl.querySelector("#viewTabRename"), value: "rename" },
   ];

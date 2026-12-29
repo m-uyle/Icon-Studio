@@ -35,9 +35,6 @@
     color: var(--ink-secondary);
     white-space: nowrap;
     background: transparent;
-    transition:
-      color var(--tr-fast),
-      background-color var(--tr-fast);
   }
 
   .ui-tabs__btn:hover {

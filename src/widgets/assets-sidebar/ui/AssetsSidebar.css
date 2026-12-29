@@ -84,7 +84,6 @@
     cursor: pointer;
     background: var(--surface-canvas);
     border-radius: var(--radius-base);
-    transition: background-color var(--tr-fast);
   }
 
   .dropzone:hover,
@@ -142,9 +141,6 @@
     color: var(--ink-secondary);
     background: var(--surface-ctrl);
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast);
   }
 
   .artwork-transform-btn:hover {
@@ -175,9 +171,6 @@
     white-space: nowrap;
     background: var(--surface-canvas);
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast);
   }
 
   .artwork-grid-btn:hover {
@@ -243,9 +236,6 @@
     color: var(--ink-secondary);
     cursor: pointer;
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast);
   }
 
   .batch-item:hover {
@@ -277,10 +267,6 @@
     color: var(--ink-faint);
     border-radius: var(--radius-full);
     opacity: 0;
-    transition:
-      opacity var(--tr-fast),
-      color var(--tr-fast),
-      background-color var(--tr-fast);
   }
 
   .batch-item:hover .batch-item__remove,
@@ -296,6 +282,30 @@
   .batch-item__remove-icon {
     width: 0.75rem;
     height: 0.75rem;
+  }
+
+  .batch-item__end {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--space-1);
+    align-items: center;
+  }
+
+  .batch-item__opt-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 1.125rem;
+    padding: 0 var(--space-1);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: var(--fw-semibold);
+    color: var(--optimize-badge-ink);
+    background: var(--optimize-badge-bg);
+    border-radius: var(--radius-sm);
+  }
+
+  .batch-item__opt-badge:hover {
+    opacity: 0.78;
   }
 
   /* --- Section 2: Export (Output) --- */

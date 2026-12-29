@@ -1,5 +1,5 @@
 export const matrixDashboardTemplate = `
-        <section class="workspace-pane matrix-area app-scroll is-hidden" id="matrixArea">
+        <section class="workspace-pane matrix-area ui-scroll is-hidden" id="matrixArea">
           <div class="matrix-empty-prompt is-hidden" id="matrixEmptyBanner">
             <button
               class="ui-btn ui-btn--lg"

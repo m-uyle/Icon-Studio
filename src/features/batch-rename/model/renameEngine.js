@@ -111,6 +111,7 @@ export const compileFindPattern = (find, useRegex, caseSensitive) => {
       return { regex: null, literal: find, error: null };
     }
     const escaped = find.replace(REGEX_ESCAPE_RE, "\\$&");
+    // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
     return { regex: new RegExp(escaped, "giu"), literal: null, error: null };
   }
 
@@ -131,6 +132,7 @@ export const compileFindPattern = (find, useRegex, caseSensitive) => {
 
   const flags = caseSensitive ? "gu" : "giu";
   try {
+    // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
     return { regex: new RegExp(find, flags), literal: null, error: null };
   } catch {
     return { regex: null, literal: null, error: "Invalid regex" };

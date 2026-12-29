@@ -83,8 +83,6 @@
 
     /* Unified & Minified Transitions (2 tokens only) */
     --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
-    --tr-fast: 120ms var(--ease-standard);
-    --tr-base: 180ms var(--ease-standard);
 
     /* Z-Index Scale */
     --z-base: 1;

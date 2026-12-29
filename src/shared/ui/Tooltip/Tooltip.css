@@ -14,9 +14,6 @@
     box-shadow: var(--shadow-floating);
     opacity: 0;
     transform: translateY(var(--space-1));
-    transition:
-      opacity var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .ui-tooltip.is-visible {

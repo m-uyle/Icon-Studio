@@ -1,0 +1,256 @@
+@layer features {
+  .opt-code-pane {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ink-code);
+    background: var(--surface-code);
+  }
+
+  .opt-code-pane.is-collapsed {
+    flex: 0 0 auto;
+  }
+
+  .opt-code-pane.is-collapsed .opt-code-pane__body,
+  .opt-code-pane.is-collapsed .opt-code-pane__find,
+  .opt-code-pane.is-collapsed .opt-code-pane__actions {
+    display: none;
+  }
+
+  /* Borderless concentric tonal toolbar matching Icon Studio card corners */
+  .opt-code-pane__bar {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2);
+    background: var(--surface-code-header);
+  }
+
+  .opt-code-pane__left,
+  .opt-code-pane__actions {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .opt-code-pane__btn {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+    justify-content: center;
+    height: var(--ctrl-h-xs);
+    padding: 0 var(--space-3);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--ink-code-muted);
+    white-space: nowrap;
+    background: transparent;
+    border-radius: var(--radius-full);
+  }
+
+  .opt-code-pane__btn:hover {
+    color: var(--ink-code);
+    background: var(--surface-code-ctrl-hover);
+  }
+
+  .opt-code-pane__btn[aria-pressed="true"] {
+    color: var(--ink-code);
+    background: var(--surface-code-ctrl-active);
+  }
+
+  .opt-code-pane__btn:focus-visible {
+    outline: 0.125rem solid var(--border-focus);
+    outline-offset: 0;
+  }
+
+  .opt-code-pane__btn[data-action="collapse"] {
+    width: var(--ctrl-h-xs);
+    padding: 0;
+  }
+
+  .opt-code-pane__chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .opt-code-pane__chevron svg {
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .opt-code-pane.is-collapsed .opt-code-pane__chevron {
+    transform: rotate(180deg);
+  }
+
+  .opt-code-pane__find {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2) var(--space-2) 0;
+    background: var(--surface-code-header);
+  }
+
+  .opt-code-pane__find-input {
+    flex: 1 1 0;
+    min-width: 0;
+    height: var(--ctrl-h-xs);
+    padding: 0 var(--space-3);
+    font-size: var(--fs-xs);
+    color: var(--ink-code);
+    outline: none;
+    background: var(--surface-code);
+    border: 0;
+    border-radius: var(--radius-full);
+  }
+
+  .opt-code-pane__find-input::placeholder {
+    color: var(--ink-code-muted);
+  }
+
+  .opt-code-pane__find-input:focus-visible {
+    box-shadow: inset 0 0 0 var(--divider-w) var(--border-focus);
+  }
+
+  .opt-code-pane__apply-btn {
+    flex-shrink: 0;
+    color: var(--ink-code);
+    background: var(--surface-code-ctrl-hover);
+  }
+
+  .opt-code-pane__apply-btn:hover {
+    background: var(--surface-code-ctrl-active);
+  }
+
+  .opt-code-pane__body {
+    --scrollbar-thumb: var(--surface-code-ctrl-hover);
+    --scrollbar-thumb-hover: var(--surface-code-ctrl-active);
+
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: 0;
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    line-height: 1.55;
+  }
+
+  .opt-code-pane__gutter {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+    color: var(--ink-code-muted);
+    text-align: right;
+    white-space: pre;
+    user-select: none;
+    background: var(--surface-code);
+  }
+
+  .opt-code-pane__editor-wrap {
+    position: relative;
+    min-width: 0;
+  }
+
+  .opt-code-pane__pre,
+  .opt-code-pane__textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100%;
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-2);
+    margin: 0;
+    overflow: hidden;
+    font-family: inherit;
+    font-size: inherit;
+    font-style: normal;
+    font-weight: 400;
+    font-variant-ligatures: none;
+    line-height: inherit;
+    word-spacing: 0;
+    letter-spacing: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+    tab-size: 2;
+    white-space: pre-wrap;
+  }
+
+  .opt-code-pane__pre code {
+    font-family: inherit;
+    font-size: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    font-variant-ligatures: none;
+    line-height: inherit;
+    word-spacing: inherit;
+    letter-spacing: inherit;
+    word-break: inherit;
+    overflow-wrap: inherit;
+    tab-size: inherit;
+    white-space: inherit;
+  }
+
+  .opt-code-pane__textarea {
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    caret-color: var(--ink-code);
+    resize: none;
+    background: transparent;
+    border: 0;
+  }
+
+  .opt-code-pane__textarea::selection {
+    color: transparent;
+    background: color-mix(in oklch, var(--border-focus) 38%, transparent);
+  }
+
+  .opt-code-pane__textarea:focus-visible {
+    outline: none;
+  }
+
+  /* VS Code Dark+ palette for SVG markup tokens */
+  .opt-code-pane__pre .token.tag {
+    color: var(--syntax-tag);
+  }
+
+  .opt-code-pane__pre .token.tag > .token.punctuation {
+    color: var(--syntax-punct);
+  }
+
+  .opt-code-pane__pre .token.attr-name {
+    color: var(--syntax-attr);
+  }
+
+  .opt-code-pane__pre .token.attr-value,
+  .opt-code-pane__pre .token.string {
+    color: var(--syntax-value);
+  }
+
+  .opt-code-pane__pre .token.attr-value .token.punctuation.attr-equals {
+    color: var(--ink-code);
+  }
+
+  .opt-code-pane__pre .token.attr-value .token.punctuation {
+    color: var(--syntax-value);
+  }
+
+  .opt-code-pane__pre .token.comment,
+  .opt-code-pane__pre .token.prolog,
+  .opt-code-pane__pre .token.doctype {
+    color: var(--syntax-comment);
+  }
+
+  .opt-code-pane__pre .token.punctuation {
+    color: var(--syntax-punct);
+  }
+}

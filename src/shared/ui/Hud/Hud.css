@@ -9,7 +9,6 @@
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-floating);
     backdrop-filter: blur(1rem);
-    transition: background-color var(--tr-base);
   }
 
   .inspect-btn {
@@ -50,6 +49,16 @@
     opacity: 0.42;
   }
 
+  /* Shared fixed-width zoom percentage pill button (Canvas & Optimize) */
+  .ui-zoom-pct {
+    justify-content: center;
+    width: 4.25rem;
+    min-width: 4.25rem;
+    padding: 0 var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--ink-primary);
+  }
+
   /* --- Zoom View Switch (Fit / 1:1) --- */
   .view-switch {
     position: relative;
@@ -75,9 +84,6 @@
     content: "";
     background: var(--surface-ctrl-selected);
     border-radius: var(--radius-full);
-    transition:
-      transform var(--tr-base),
-      opacity var(--tr-fast);
   }
 
   .view-switch.mode-1to1::before {
@@ -107,7 +113,6 @@
     line-height: 1;
     color: var(--ink-secondary);
     border-radius: var(--radius-full);
-    transition: color var(--tr-fast);
   }
 
   .view-switch-btn:hover {

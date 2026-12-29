@@ -12,10 +12,7 @@ import {
 } from "../../../entities/icon/index.js";
 import { createPanZoomController } from "../../../features/pan-zoom/index.js";
 import { escapeHtml } from "../../../shared/lib/index.js";
-import {
-  syncSegmentedButtons,
-  syncViewSwitch,
-} from "../../../shared/ui/index.js";
+import { syncSegmentedButtons } from "../../../shared/ui/index.js";
 
 /**
  * Interactive Artboard Viewport Widget: Single & Multi-Compare SVG rendering,
@@ -87,7 +84,6 @@ export function initCanvasViewport(
   ];
   const btnZoomFit = rootEl.querySelector("#btnZoomFit");
   const btnZoom100 = rootEl.querySelector("#btnZoom100");
-  const labelZoom = rootEl.querySelector("#labelZoom");
 
   const panZoom = createPanZoomController(panZoomContainer, {
     getState,
@@ -96,16 +92,13 @@ export function initCanvasViewport(
 
   function updateZoomHudUI() {
     const state = getState();
-    if (labelZoom) {
-      labelZoom.textContent = `${Math.round(state.zoom)}%`;
+    const is100 = state.zoomMode === "100" || state.zoomMode === "1to1";
+    const isFit = state.zoomMode === "fit";
+    if (btnZoom100) {
+      btnZoom100.textContent = `${Math.round(state.zoom)}%`;
+      btnZoom100.classList.toggle("active", is100);
     }
-    const viewSwitch = btnZoomFit?.closest(".view-switch");
-    if (viewSwitch) {
-      syncViewSwitch(viewSwitch, state.zoomMode, {
-        fitBtn: btnZoomFit,
-        oneToOneBtn: btnZoom100,
-      });
-    }
+    btnZoomFit?.classList.toggle("active", isFit);
   }
 
   function updateHudButtons() {
@@ -114,6 +107,10 @@ export function initCanvasViewport(
 
     if (btnSurfaceMode) {
       const cardVisible = !state.surfaceMode;
+      const labelEl = btnSurfaceMode.querySelector("span");
+      if (labelEl) {
+        labelEl.textContent = cardVisible ? "BG: On" : "BG: Off";
+      }
       btnSurfaceMode.classList.remove("is-hidden");
       btnSurfaceMode.classList.toggle("active", cardVisible);
       btnSurfaceMode.setAttribute(
@@ -124,6 +121,9 @@ export function initCanvasViewport(
 
     if (btnDiffMode) {
       btnDiffMode.classList.toggle("is-hidden", !hasIcon);
+      btnDiffMode
+        .closest(".floating-hud-pill")
+        ?.classList.toggle("is-hidden", !hasIcon);
       btnDiffMode.classList.toggle("active", state.artDiffMode);
       btnDiffMode.setAttribute(
         "aria-pressed",
@@ -133,6 +133,9 @@ export function initCanvasViewport(
 
     if (artColorSegment) {
       artColorSegment.classList.toggle("is-hidden", !hasIcon);
+      artColorSegment
+        .closest(".floating-hud-pill")
+        ?.classList.toggle("is-hidden", !hasIcon);
       syncSegmentedButtons(
         colorModeButtons,
         state.artColorMode,

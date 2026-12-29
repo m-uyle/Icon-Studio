@@ -19,9 +19,6 @@
     text-align: left;
     background: var(--surface-ctrl);
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .ui-dropdown__trigger:hover:not(:disabled) {
@@ -49,7 +46,6 @@
     width: var(--space-3);
     height: var(--space-3);
     color: var(--ink-faint);
-    transition: transform var(--tr-fast);
   }
 
   .ui-dropdown.is-open .ui-dropdown__chevron {
@@ -96,9 +92,6 @@
     color: var(--ink-secondary);
     text-align: left;
     border-radius: max(0px, calc(var(--radius-base) - var(--space-1)));
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast);
   }
 
   .ui-dropdown__option:hover,

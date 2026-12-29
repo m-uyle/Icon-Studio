@@ -108,7 +108,6 @@
 
   .rename-row {
     border-bottom: var(--divider-w) solid var(--border-divider);
-    transition: background-color var(--tr-fast);
   }
 
   .rename-td-drag {
@@ -215,9 +214,6 @@
     height: var(--ctrl-h-xs);
     color: var(--ink-faint);
     border-radius: var(--radius-full);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast);
   }
 
   .rename-revert-btn:hover {

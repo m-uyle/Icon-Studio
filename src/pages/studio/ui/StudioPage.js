@@ -22,6 +22,10 @@ import {
   matrixDashboardTemplate,
 } from "../../../widgets/matrix-dashboard/index.js";
 import {
+  initOptimizeDashboard,
+  optimizeDashboardTemplate,
+} from "../../../widgets/optimize-dashboard/index.js";
+import {
   initRenameDashboard,
   renameDashboardTemplate,
 } from "../../../widgets/rename-dashboard/index.js";
@@ -53,6 +57,7 @@ export function mountStudioPage(
           ${canvasViewportTemplate}
           ${matrixDashboardTemplate}
           ${renameDashboardTemplate}
+          ${optimizeDashboardTemplate}
         </main>
         ${inspectorSidebarTemplate}
       </div>
@@ -70,12 +75,14 @@ export function mountStudioPage(
   const viewportArea = rootEl.querySelector("#viewportArea");
   const matrixArea = rootEl.querySelector("#matrixArea");
   const renameArea = rootEl.querySelector("#renameArea");
+  const optimizeArea = rootEl.querySelector("#optimizeArea");
 
   let assetsSidebar;
   let workspaceHeader;
   let canvasViewport;
   let matrixDashboard;
   let renameDashboard;
+  let optimizeDashboard;
   let inspectorSidebar;
   let preViewTab = null;
 
@@ -86,6 +93,8 @@ export function mountStudioPage(
       matrixDashboard.render();
     } else if (state.workspaceView === "rename") {
       renameDashboard.render();
+    } else if (state.workspaceView === "optimize") {
+      optimizeDashboard.render();
     } else {
       canvasViewport.render();
     }
@@ -95,12 +104,16 @@ export function mountStudioPage(
     const isCanvas = viewMode === "canvas";
     const isMatrix = viewMode === "matrix";
     const isRename = viewMode === "rename";
+    const isOptimize = viewMode === "optimize";
     viewportArea?.classList.toggle("is-hidden", !isCanvas);
     matrixArea?.classList.toggle("is-hidden", !isMatrix);
     renameArea?.classList.toggle("is-hidden", !isRename);
+    optimizeArea?.classList.toggle("is-hidden", !isOptimize);
     const inspEl = rootEl.querySelector("#inspectorSidebar");
     inspEl?.classList.toggle("is-matrix-mode", isMatrix);
     inspectorSidebar?.setRenameMode(isRename);
+    inspectorSidebar?.setOptimizeMode(isOptimize);
+    assetsSidebar?.syncBatchUI();
     workspaceHeader?.sync();
   }
 
@@ -217,6 +230,15 @@ export function mountStudioPage(
     showToast: toast.show,
   });
 
+  optimizeDashboard = initOptimizeDashboard(optimizeArea, {
+    getState,
+    onBatchUpdated: () => {
+      assetsSidebar?.syncBatchUI();
+    },
+    onLoadSamples: handleLoadSampleIcons,
+    showToast: toast.show,
+  });
+
   workspaceHeader = initWorkspaceHeader(
     rootEl.querySelector("#workspaceHeader"),
     {
@@ -259,6 +281,36 @@ export function mountStudioPage(
       onRenameFixDuplicates: () => {
         renameDashboard.fixDuplicates();
       },
+      onOptimizeOptionsChange: (nextOptions) => {
+        getState().optimizeOptions = nextOptions;
+        if (getState().workspaceView === "optimize") {
+          optimizeDashboard.render();
+        }
+      },
+      onOptimizeActive: async () => {
+        inspectorSidebar.setOptimizeBusy(true);
+        try {
+          await optimizeDashboard.optimizeActive();
+        } finally {
+          inspectorSidebar.setOptimizeBusy(false);
+        }
+      },
+      onOptimizeSelected: async () => {
+        inspectorSidebar.setOptimizeBusy(true);
+        try {
+          await optimizeDashboard.optimizeSelected();
+        } finally {
+          inspectorSidebar.setOptimizeBusy(false);
+        }
+      },
+      onOptimizeAll: async () => {
+        inspectorSidebar.setOptimizeBusy(true);
+        try {
+          await optimizeDashboard.optimizeAll();
+        } finally {
+          inspectorSidebar.setOptimizeBusy(false);
+        }
+      },
       showToast: toast.show,
     }
   );
@@ -268,6 +320,9 @@ export function mountStudioPage(
     onBatchChanged: (shouldRefit) => {
       if (shouldRefit && getState().zoomMode === "fit") {
         canvasViewport.fitToScreen(false);
+      }
+      if (getState().workspaceView === "optimize") {
+        inspectorSidebar.syncOptimizeRules();
       }
       renderActiveWorkspace();
     },
@@ -281,10 +336,26 @@ export function mountStudioPage(
       if (getState().zoomMode === "fit") {
         canvasViewport.fitToScreen(false);
       }
+      if (getState().workspaceView === "optimize") {
+        inspectorSidebar.syncOptimizeRules();
+      }
       renderActiveWorkspace();
     },
     onItemRenamed: (itemId, nextFilename) => {
       renameDashboard?.syncExternalRename(itemId, nextFilename);
+    },
+    onRevertOptimize: (idx) => {
+      const state = getState();
+      const item = state.batchQueue[idx];
+      if (!item) {
+        return;
+      }
+      item.optimized = null;
+      assetsSidebar.syncBatchUI();
+      if (state.workspaceView === "optimize") {
+        optimizeDashboard.render();
+      }
+      toast.show(`Reverted optimization for ${item.name}`);
     },
     showToast: toast.show,
   });
@@ -311,7 +382,9 @@ export function mountStudioPage(
       if (
         e.key === "Escape" &&
         !isInteractive &&
-        (state.workspaceView === "matrix" || state.workspaceView === "rename")
+        (state.workspaceView === "matrix" ||
+          state.workspaceView === "rename" ||
+          state.workspaceView === "optimize")
       ) {
         e.preventDefault();
         setWorkspaceView("canvas");
@@ -476,6 +549,7 @@ export function mountStudioPage(
     canvasViewport.destroy();
     matrixDashboard.destroy();
     renameDashboard.destroy();
+    optimizeDashboard.destroy();
     inspectorSidebar.destroy();
     assetsSidebar.destroy();
     toast.destroy();

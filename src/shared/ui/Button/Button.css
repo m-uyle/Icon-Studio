@@ -54,10 +54,6 @@
     color: var(--ink-primary);
     background: var(--surface-ctrl);
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .ui-btn:hover:not(:disabled) {

@@ -43,9 +43,6 @@
     line-height: 1.5;
     color: var(--ink-primary);
     background-color: var(--surface-app);
-    transition:
-      background-color var(--tr-base),
-      color var(--tr-base);
   }
 
   button,

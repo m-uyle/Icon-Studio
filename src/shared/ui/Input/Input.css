@@ -4,9 +4,6 @@
     background: var(--surface-canvas);
     border: var(--divider-w) solid transparent;
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      border-color var(--tr-fast);
   }
 
   .ui-field-surface:hover {

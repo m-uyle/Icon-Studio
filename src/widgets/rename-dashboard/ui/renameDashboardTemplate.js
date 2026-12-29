@@ -3,7 +3,7 @@ import { renderIcon } from "../../../shared/ui/index.js";
 export const renameDashboardTemplate = `
   <section
     aria-label="Batch Rename Workspace"
-    class="workspace-pane rename-area app-scroll is-hidden"
+    class="workspace-pane rename-area ui-scroll is-hidden"
     id="renameArea"
   >
     <div class="matrix-empty-prompt is-hidden" id="renameEmptyBanner">

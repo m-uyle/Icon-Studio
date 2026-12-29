@@ -5,11 +5,26 @@
   "description": "Parametric grid tooling and production QA for SVG icons.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
     "build": "vite build",
+    "check": "ultracite check",
+    "dev": "vite",
+    "fix": "ultracite fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --fix",
+    "lint:arch": "depcruise src",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
+    "lint:dead": "knip",
     "preview": "vite preview"
   },
+  "dependencies": {
+    "prismjs": "^1.30.0",
+    "svgo": "^4.1.0"
+  },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "ultracite": "^8.3.0",
     "vite": "^6.0.0"
   }
 }

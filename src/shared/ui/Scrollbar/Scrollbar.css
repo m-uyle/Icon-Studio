@@ -1,0 +1,35 @@
+@layer components {
+  /* Unified thin scrollbar with subtle top/bottom/right inset padding.
+   * Note: omit standard scrollbar-width/scrollbar-color so Chromium honors ::-webkit-scrollbar
+   * (otherwise Chromium 121+ switches to the native arrowed scrollbar). */
+  .ui-scroll::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .ui-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .ui-scroll::-webkit-scrollbar-track {
+    margin-block: 0.125rem;
+    background: transparent;
+  }
+
+  .ui-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .ui-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+    border: 0.125rem solid transparent;
+    border-radius: var(--radius-full);
+  }
+
+  .ui-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}

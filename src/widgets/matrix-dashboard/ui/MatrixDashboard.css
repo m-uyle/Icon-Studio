@@ -19,9 +19,27 @@
     display: none;
   }
 
+  .matrix-empty-prompt .ui-btn {
+    height: calc(var(--ctrl-h-sm) + var(--hud-pad) * 2);
+    padding: 0 var(--space-5);
+    color: var(--ink-primary);
+    background: var(--surface-hud);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-floating);
+    backdrop-filter: blur(1rem);
+  }
+
+  .matrix-empty-prompt .ui-btn:hover:not(:disabled) {
+    background: var(--surface-card);
+  }
+
+  .matrix-empty-prompt .ui-btn:active:not(:disabled) {
+    background: var(--surface-ctrl-hover);
+    transform: scale(0.97);
+  }
+
   .matrix-svg-preview {
     display: block;
-    transition: filter var(--tr-base);
   }
 
   /* Squint silhouette test */
@@ -103,7 +121,6 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     overflow: hidden;
     border-radius: var(--radius-base);
-    transition: background-color var(--tr-base);
   }
 
   .matrix-scale-ground--light {
@@ -123,7 +140,6 @@
     min-height: 9.5rem;
     padding: var(--space-3) var(--space-2);
     border-right: var(--divider-w) solid var(--border-divider);
-    transition: background-color var(--tr-fast);
   }
 
   .matrix-scale-cell:last-child {

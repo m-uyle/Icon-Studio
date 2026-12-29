@@ -35,7 +35,7 @@ export const inspectorSidebarTemplate = `
         </div>
 
         <!-- TAB 1: Grid & Guides -->
-        <div class="inspector-sidebar__pane app-scroll" id="tabPaneGrid">
+        <div class="inspector-sidebar__pane ui-scroll" id="tabPaneGrid">
           <section class="geometry-section">
             <div class="geometry-section__header">
               <span class="geometry-section__title">Canvas</span>
@@ -563,7 +563,7 @@ export const inspectorSidebarTemplate = `
 
         <!-- TAB 2: Inspection Pane -->
         <div
-          class="inspector-sidebar__pane app-scroll is-hidden"
+          class="inspector-sidebar__pane ui-scroll is-hidden"
           id="tabPaneInspection"
         >
           <section class="qa-section">
@@ -796,17 +796,14 @@ export const inspectorSidebarTemplate = `
 
         <!-- TAB 3: Batch Rename Rules (shown only in Rename workspace view) -->
         <div
-          class="inspector-sidebar__pane app-scroll is-hidden"
+          class="inspector-sidebar__pane ui-scroll is-hidden"
           id="tabPaneRename"
         ></div>
 
-        <footer class="inspector-sidebar__footer">
-          <a
-            class="inspector-sidebar__author"
-            href="https://github.com/m-uyle"
-            rel="noopener noreferrer"
-            target="_blank"
-          >by uyle</a>
-        </footer>
+        <!-- TAB 4: SVG Optimizer Rules (shown only in Optimize workspace view) -->
+        <div
+          class="inspector-sidebar__pane inspector-sidebar__pane--fixed is-hidden"
+          id="tabPaneOptimize"
+        ></div>
       </aside>
 `;

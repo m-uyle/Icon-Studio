@@ -65,10 +65,6 @@
     height: var(--ctrl-h-md);
     color: var(--ink-secondary);
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast),
-      opacity var(--tr-fast);
   }
 
   .geometry-aspect-btn:hover {

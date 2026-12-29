@@ -26,9 +26,6 @@
     background: var(--surface-ctrl-hover);
     border-radius: var(--radius-base) 0 0 var(--radius-base);
     opacity: 0.65;
-    transition:
-      width var(--tr-fast),
-      background-color var(--tr-fast);
   }
 
   .geometry-scrubber .scrubber-step-btn {

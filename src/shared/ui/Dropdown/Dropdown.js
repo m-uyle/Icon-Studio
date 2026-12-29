@@ -28,6 +28,7 @@ export function createDropdown(
     return {
       getValue: () => value,
       setValue: () => {},
+      setOptions: () => {},
       close: () => {},
       destroy: () => {},
     };
@@ -36,15 +37,23 @@ export function createDropdown(
   const internalAc = signal ? null : new AbortController();
   const activeSignal = signal || internalAc.signal;
 
-  // Flatten selectable items for keyboard indexing
+  let currentOptions = options;
   const flatItems = [];
-  options.forEach((entry) => {
-    if (entry.group && Array.isArray(entry.items)) {
-      entry.items.forEach((item) => flatItems.push(item));
-    } else if (entry.value !== undefined) {
-      flatItems.push(entry);
+
+  const rebuildFlatItems = (sourceOptions) => {
+    flatItems.length = 0;
+    for (const entry of sourceOptions) {
+      if (entry.group && Array.isArray(entry.items)) {
+        for (const item of entry.items) {
+          flatItems.push(item);
+        }
+      } else if (entry.value !== undefined) {
+        flatItems.push(entry);
+      }
     }
-  });
+  };
+
+  rebuildFlatItems(currentOptions);
 
   let currentValue = value || flatItems[0]?.value || "";
   let isOpen = false;
@@ -63,7 +72,7 @@ export function createDropdown(
 
   // Portal menu to document.body so it is never clipped by overflow:hidden panels
   const menuEl = document.createElement("div");
-  menuEl.className = "ui-dropdown__menu app-scroll is-hidden";
+  menuEl.className = "ui-dropdown__menu ui-scroll is-hidden";
   menuEl.setAttribute("role", "listbox");
   menuEl.setAttribute("aria-label", ariaLabel);
   document.body.appendChild(menuEl);
@@ -107,7 +116,7 @@ export function createDropdown(
       optionButtons.push(btn);
     };
 
-    options.forEach((entry) => {
+    currentOptions.forEach((entry) => {
       if (entry.group && Array.isArray(entry.items)) {
         const grp = document.createElement("div");
         grp.className = "ui-dropdown__group-label";
@@ -286,9 +295,28 @@ export function createDropdown(
     menuEl.remove();
   }
 
+  const setOptions = (nextOptions, nextValue) => {
+    if (isOpen) {
+      close();
+    }
+    currentOptions = nextOptions;
+    rebuildFlatItems(currentOptions);
+    if (
+      nextValue !== undefined &&
+      flatItems.some((item) => item.value === nextValue)
+    ) {
+      currentValue = nextValue;
+    } else if (!flatItems.some((item) => item.value === currentValue)) {
+      currentValue = flatItems[0]?.value || "";
+    }
+    buildMenu();
+    syncSelectionUI();
+  };
+
   return {
     getValue: () => currentValue,
     setValue: (v) => selectValue(v, false),
+    setOptions,
     close,
     destroy,
   };

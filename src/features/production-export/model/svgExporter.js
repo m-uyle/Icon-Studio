@@ -30,6 +30,9 @@ export function generateExportSvg(state, iconOverride) {
   }
 
   if ((target === "clean" || target === "composite") && curIcon) {
+    if (target === "clean" && curIcon.optimized?.code) {
+      return curIcon.optimized.code;
+    }
     const palette = CONTRAST_COLORS[state.theme] || CONTRAST_COLORS.light;
     const targetColor =
       target === "clean"

@@ -28,12 +28,19 @@
 
   .ui-segmented--hud {
     height: var(--ctrl-h-sm);
+    padding: 0;
     font-size: var(--fs-sm);
+    background: transparent;
   }
 
   .ui-segmented--hud .ui-segmented__btn {
     height: 100%;
     padding: 0 var(--space-3);
+  }
+
+  .ui-segmented--hud .ui-segmented__btn.is-active {
+    color: var(--ink-primary);
+    background: var(--surface-ctrl-hover);
   }
 
   .ui-segmented__btn {

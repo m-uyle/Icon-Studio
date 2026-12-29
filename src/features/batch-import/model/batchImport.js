@@ -63,12 +63,14 @@ export function parseSvgToIconItem(
   return {
     id: createUniqueId("icon"),
     name: filename || `icon-${Date.now().toString().slice(-4)}.svg`,
+    rawSource: raw,
     rawInner: svg.innerHTML,
     viewBox: vb,
     rootAttrs,
     cachedColorMarkups: {},
     subpixelReport: null,
     opticalMetrics: null,
+    optimized: null,
   };
 }
 

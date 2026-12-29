@@ -31,6 +31,7 @@ export function initAssetsSidebar(
     onTransformArtwork,
     onCompareChanged,
     onItemRenamed,
+    onRevertOptimize,
     showToast,
   }
 ) {
@@ -246,6 +247,11 @@ export function initAssetsSidebar(
         const handleHtml = canCompare
           ? `<button type="button" class="ui-reorder-handle" aria-label="Reorder ${escapeHtml(item.name)}. Drag or press Alt+Up/Down" data-tooltip="Drag to reorder (Alt+↑/↓)">${GRIP_ICON_SVG}</button>`
           : "";
+        const isOptMode = state.workspaceView === "optimize";
+        const optBadgeHtml =
+          isOptMode && item.optimized
+            ? `<button type="button" class="batch-item__opt-badge" aria-label="Revert optimization for ${escapeHtml(item.name)}" data-tooltip="Optimized — click to revert">Opt</button>`
+            : "";
         itemEl.innerHTML = `
           <div class="ui-lead">
             ${handleHtml}
@@ -253,8 +259,17 @@ export function initAssetsSidebar(
             <span class="ui-meta-label tnum">${(idx + 1).toString().padStart(2, "0")}</span>
             <span class="batch-item__name truncate" title="Double-click to rename">${escapeHtml(item.name)}</span>
           </div>
-          <button type="button" class="batch-item__remove" aria-label="Remove ${escapeHtml(item.name)}" data-tooltip="Remove icon (Delete)">${REMOVE_ICON_SVG}</button>
+          <div class="batch-item__end">
+            ${optBadgeHtml}
+            <button type="button" class="batch-item__remove" aria-label="Remove ${escapeHtml(item.name)}" data-tooltip="Remove icon (Delete)">${REMOVE_ICON_SVG}</button>
+          </div>
         `;
+
+        const optBadgeBtn = itemEl.querySelector(".batch-item__opt-badge");
+        optBadgeBtn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          onRevertOptimize?.(idx);
+        });
 
         const chk = itemEl.querySelector(".chk-compare-icon");
         if (chk) {

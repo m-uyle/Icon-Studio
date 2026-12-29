@@ -16,11 +16,6 @@
     height: var(--ctrl-h-md);
     padding: 0 var(--space-3);
     border-radius: var(--radius-base);
-    transition:
-      background-color var(--tr-fast),
-      color var(--tr-fast),
-      opacity var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .layer-toggle.active {
@@ -63,9 +58,6 @@
     width: var(--space-3);
     height: var(--space-3);
     stroke: currentcolor;
-    transition:
-      opacity var(--tr-fast),
-      transform var(--tr-fast);
   }
 
   .layer-toggle:not(.active) .check-icon {

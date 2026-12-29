@@ -30,92 +30,93 @@ export const canvasViewportTemplate = `
             className: "is-hidden",
           })}
 
-          <!-- Floating HUD Pill Left -->
-          <div class="floating-hud-pill viewport-hud-left">
-            <button
-              aria-pressed="true"
-              class="ui-interactive-tonal inspect-btn active"
-              data-tooltip="Show or hide artboard card"
-              id="btnSurfaceMode"
-              type="button"
-            >
-              <span>Card</span>
-            </button>
-            <button
-              aria-pressed="false"
-              class="ui-interactive-tonal inspect-btn is-hidden"
-              data-tooltip="Make icon semi-transparent over grid"
-              id="btnDiffMode"
-              type="button"
-            >
-              <span>X-Ray</span>
-            </button>
-            <div
-              aria-label="Icon color mode"
-              class="ui-segmented ui-segmented--pill ui-segmented--hud is-hidden"
-              id="artColorSegment"
-              role="radiogroup"
-            >
+          <!-- Floating HUD Pills Left -->
+          <div class="viewport-hud-left">
+            <div class="floating-hud-pill">
               <button
-                aria-checked="true"
-                class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs is-active"
-                data-tooltip="Theme monochrome"
-                id="btnColorMono"
-                role="radio"
+                aria-pressed="true"
+                class="ui-interactive-tonal inspect-btn active"
+                data-tooltip="Show or hide artboard background"
+                id="btnSurfaceMode"
                 type="button"
               >
-                Mono
+                <span>BG: On</span>
               </button>
+            </div>
+            <div class="floating-hud-pill is-hidden">
               <button
-                aria-checked="false"
-                class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
-                data-tooltip="High-contrast tint over grid"
-                id="btnColorContrast"
-                role="radio"
+                aria-pressed="false"
+                class="ui-interactive-tonal inspect-btn is-hidden"
+                data-tooltip="Make icon semi-transparent over grid"
+                id="btnDiffMode"
                 type="button"
               >
-                Contrast
+                <span>X-Ray</span>
               </button>
-              <button
-                aria-checked="false"
-                class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
-                data-tooltip="Original SVG colors"
-                id="btnColorOriginal"
-                role="radio"
-                type="button"
+            </div>
+            <div class="floating-hud-pill is-hidden">
+              <div
+                aria-label="Icon color mode"
+                class="ui-segmented ui-segmented--pill ui-segmented--hud is-hidden"
+                id="artColorSegment"
+                role="radiogroup"
               >
-                Color
-              </button>
+                <button
+                  aria-checked="true"
+                  class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs is-active"
+                  data-tooltip="Original SVG colors"
+                  id="btnColorOriginal"
+                  role="radio"
+                  type="button"
+                >
+                  Original
+                </button>
+                <button
+                  aria-checked="false"
+                  class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
+                  data-tooltip="Theme monochrome"
+                  id="btnColorMono"
+                  role="radio"
+                  type="button"
+                >
+                  Mono
+                </button>
+                <button
+                  aria-checked="false"
+                  class="ui-segment-item ui-segmented__btn ui-segmented__btn--xs"
+                  data-tooltip="High-contrast tint over grid"
+                  id="btnColorContrast"
+                  role="radio"
+                  type="button"
+                >
+                  Contrast
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- Floating HUD Pill Right -->
-          <div class="floating-hud-pill viewport-hud-right">
-            <span class="viewport-zoom-label tnum font-mono" id="labelZoom"
-              >1600%</span
+          <div
+            aria-label="Zoom mode"
+            class="floating-hud-pill viewport-hud-right"
+            role="group"
+          >
+            <button
+              class="ui-interactive-tonal inspect-btn ui-zoom-pct font-mono tnum"
+              data-tooltip="Reset to 100% (1:1)"
+              id="btnZoom100"
+              type="button"
             >
-            <div
-              aria-label="Zoom mode"
-              class="view-switch mode-fit"
-              role="group"
+              1600%
+            </button>
+            <button
+              class="ui-interactive-tonal inspect-btn active"
+              data-tooltip="Fit artboard to viewport"
+              id="btnZoomFit"
+              type="button"
             >
-              <button
-                class="view-switch-btn is-active"
-                data-tooltip="Fit artboard to viewport"
-                id="btnZoomFit"
-                type="button"
-              >
-                Fit
-              </button>
-              <button
-                class="view-switch-btn"
-                data-tooltip="Actual 100% pixel scale"
-                id="btnZoom100"
-                type="button"
-              >
-                1:1
-              </button>
-            </div>
+              Fit
+            </button>
           </div>
         </section>
 `;
